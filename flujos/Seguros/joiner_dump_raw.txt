@@ -1,0 +1,75 @@
+===== Joiner 8 =====
+path: Seguros/Metanode (#1078)/Joiner (#8)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 1066 =====
+path: Seguros/Joiner (#1066)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 1550 =====
+path: Seguros/Joiner (#1550)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 1948 =====
+path: Seguros/Joiner (#1948)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2037 =====
+path: Seguros/Joiner (#2037)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2046 =====
+path: Seguros/Joiner (#2046)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2061 =====
+path: Seguros/Joiner (#2061)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2071 =====
+path: Seguros/Joiner (#2071)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2393 =====
+path: Seguros/Joiner (#2393)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2405 =====
+path: Seguros/Joiner (#2405)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2408 =====
+path: Seguros/Joiner (#2408)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2409 =====
+path: Seguros/Joiner (#2409)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2426 =====
+path: Seguros/Joiner (#2426)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2430 =====
+path: Seguros/Joiner (#2430)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2462 =====
+path: Seguros/Joiner (#2462)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2465 =====
+path: Seguros/Joiner (#2465)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2468 =====
+path: Seguros/Joiner (#2468)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2469 =====
+path: Seguros/Joiner (#2469)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin
+
+===== Joiner 2483 =====
+path: Seguros/Joiner (#2483)/settings.xml
+compositionMode: MatchAll | joinMode: LeftOuterJoin

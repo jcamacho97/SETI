@@ -1,0 +1,780 @@
+====================================================================================================
+AUDITORIA nb_agencias.ipynb  vs  CARGA_LOGROS_BI (rama AGENCIAS)
+====================================================================================================
+nodos del lienzo alcanzables desde las 9 fuentes: 154
+nodos internos de metanodos AGENCIAS (#106, #106.32, #236): 25
+
+----------------------------------------------------------------------------------------------------
+[DOC ] 1          File Reader                  File Reader (#1)
+----------------------------------------------------------------------------------------------------
+[OK  ] 6          Joiner                       Joiner (#6)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 16         String Manipulation          String Manipulation (#16)
+        expression = strip(upperCase($SUBPRODUCTO2$))
+        replaced_column = SUBPRODUCTO2
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 17         String Manipulation          String Manipulation (#17)
+        expression = strip(upperCase($SUBPRODUCTO$))
+        replaced_column = SUBPRODUCTO
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 18         String Manipulation          String Manipulation (#18)
+        expression = strip(upperCase($PRODUCTO$))
+        replaced_column = PRODUCTO
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 19         String Manipulation          String Manipulation (#19)
+        expression = strip(upperCase($PRODUCTO$))
+        replaced_column = PRODUCTO
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 20         String Manipulation          String Manipulation (#20)
+        expression = strip(upperCase($SUBPRODUCTO$))
+        replaced_column = SUBPRODUCTO
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 21         String Manipulation          String Manipulation (#21)
+        expression = strip(upperCase($SUBPRODUCTO2$))
+        replaced_column = SUBPRODUCTO2
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 23         Rule-based Row Filter        Rule_based Row Filter (#23)
+        REGLA: $Family$="Tarjetas de Crédito" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 24         String Manipulation          String Manipulation (#24)
+        expression = substr($Grupo Afinidad$,0 , 3)
+        replaced_column = LOGO
+        append_column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 28         CSV Reader                   CSV Reader (#28)
+----------------------------------------------------------------------------------------------------
+[OK  ] 36         Joiner                       Joiner (#36)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 38         String Manipulation          String Manipulation (#38)
+        expression = replace($ExternalId$,"TAD" ,"" )
+        replaced_column = ExternalId
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 39         Rule-based Row Filter        Rule_based Row Filter (#39)
+        REGLA: $IsActive$="true"=> TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[DOC ] 60         String Manipulation          String Manipulation (#60)
+        expression = replace($Gestión: Número de Gestión$,"GESTION-" ,"" )
+        replaced_column = Gestión: Número de Gestión
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[DOC ] 61         File Reader                  File Reader (#61)
+----------------------------------------------------------------------------------------------------
+[OK  ] 65         String Manipulation          String Manipulation (#65)
+        expression = replace($Producto$,"340-" ,"" )
+        replaced_column = Producto
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 68         Rule-based Row Filter        Rule_based Row Filter (#68)
+        REGLA: $Family$="Débitos Automáticos" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 84         Rule Engine                  Rule Engine (#84)
+        REGLA: $MONEDA$="DOLARES" =>"USD"
+        REGLA: $MONEDA$="DOLARES U.S.A." =>"USD"
+        REGLA: $MONEDA$="USD" =>"USD"
+        REGLA: $MONEDA$="EUR" =>"EUR"
+        REGLA: $MONEDA$="EUROS" =>"EUR"
+        REGLA: $MONEDA$="Lempira" =>"HNL"
+        REGLA: $MONEDA$="LEMPIRAS" =>"HNL"
+        REGLA: $MONEDA$="HNL" =>"HNL"
+        new-column-name = prediction
+        replace-column-name = MONEDA
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[DOC ] 86         String Cleaner               String Cleaner (#86)
+----------------------------------------------------------------------------------------------------
+[OK  ] 87         String to Number             String to Number (#87)
+----------------------------------------------------------------------------------------------------
+[OK  ] 95         Joiner                       Joiner (#95)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[DOC ] 96         Column Renamer               Column Renamer (#96)
+----------------------------------------------------------------------------------------------------
+[OK  ] 97         Column Filter                Column Filter (#97)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106        Metanodo                     FECHAS (#106)
+----------------------------------------------------------------------------------------------------
+[DOC ] 107        Excel Reader                 Excel Reader (#107)
+----------------------------------------------------------------------------------------------------
+[OK  ] 108        Rule-based Row Filter        Rule_based Row Filter (#108)
+        REGLA: MISSING $FECHA_APERTURA$ => TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 109        String Manipulation          String Manipulation (#109)
+        expression = strip($SUBPRODUCTO2$)
+        replaced_column = SUBPRODUCTO2
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 110        String Manipulation          String Manipulation (#110)
+        expression = strip($SUBPRODUCTO2$)
+        replaced_column = SUBPRODUCTO2
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[DOC ] 111        Rule Engine                  Rule Engine (#111)
+        REGLA: MISSING $Family$  AND $PRODUCTO$="TARJETA DE CRÉDITO" =>"Tarjetas de Crédito"
+        REGLA: TRUE => $Family$
+        new-column-name = prediction
+        replace-column-name = Family
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 112        Rule Engine                  Rule Engine (#112)
+        REGLA: MISSING $Tipo$ AND $PRODUCTO$="TARJETA DE CRÉDITO" =>"Cantidad"
+        REGLA: TRUE => $Tipo$
+        new-column-name = prediction
+        replace-column-name = Tipo
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[DOC ] 139        CSV Reader                   CSV Reader (#139)
+----------------------------------------------------------------------------------------------------
+[OK  ] 140        String Manipulation          String Manipulation (#140)
+        expression = replace($Caso: Número de Gestión$,"GESTION-" ,"" )
+        replaced_column = Caso: Número de Gestión
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 141        Joiner                       Joiner (#141)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 142        Rule-based Row Filter        Rule_based Row Filter (#142)
+        REGLA: $Novedad: Nombre / Valor$ ="ALTA NUEVA" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 143        Rule-based Row Filter        Rule_based Row Filter (#143)
+        REGLA: MISSING $Caso: Número de Gestión$  => TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 144        Column Filter                Column Filter (#144)
+----------------------------------------------------------------------------------------------------
+[OK  ] 145        Column Renamer               Column Renamer (#145)
+----------------------------------------------------------------------------------------------------
+[DOC ] 146        Rule Engine                  Rule Engine (#146)
+        REGLA: $PRODUCTO$ IN ("Tarjeta Adicional","Tarjeta de Crédito","Debito Automatico")=>  1
+        new-column-name = ATTAINMENT_QUANTITY__C
+        replace-column-name = FECHA_INICIO
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 147        Rule Engine                  Rule Engine (#147)
+        REGLA: $PRODUCTO$ IN ("Tarjeta Adicional","Tarjeta de Crédito","Debito Automatico")=>  1
+        new-column-name = ATTAINMENT_QUANTITY_PARTIAL__C
+        replace-column-name = FECHA_INICIO
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 148        Rule Engine                  Rule Engine (#148)
+        REGLA: $FECHA_APERTURA$ > "" =>"HNL"
+        new-column-name = CURRENCYISOCODE
+        replace-column-name = ATTAINMENT_QUANTITY_PARTIAL__C
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[DOC ] 149        Rule Engine                  Rule Engine (#149)
+        REGLA: $PRODUCTO$ IN( "CDs / Plazos Fijos","Cuentas Cheques / Corriente","Extrafinanciamiento","Pensiones","Pil Turbo","Préstamos","Prestamos Emprendedor")=>$Valor_Considerar_VCP$
+        REGLA: $PRODUCTO$ IN( "SEGUROS","Penalizacion Seguros")=>$Valor_Considerar_VCP$
+        new-column-name = ATTAINMENT_AMOUNT__C
+        replace-column-name = CURRENCYISOCODE
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 150        Rule Engine                  Rule Engine (#150)
+        REGLA: $PRODUCTO$ IN( "CDs / Plazos Fijos","Cuentas Cheques / Corriente","Extrafinanciamiento","Pensiones","Pil Turbo","Préstamos","Prestamos Emprendedor")=>$Valor_Considerar_VCP$
+        REGLA: $PRODUCTO$ IN( "SEGUROS","Penalizacion Seguros")=>$Valor_Considerar_VCP$
+        new-column-name = MONTO_LOGRO_PARCIAL__C
+        replace-column-name = CURRENCYISOCODE
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 151        Rule Engine                  Rule Engine (#151)
+        REGLA: $COD_AGENCIA$=$COD_AGENCIA_MAESTRO$ =>$CODIGO DEL JEFE INMEDIATO$
+        REGLA: TRUE =>$CODIGO_JEFE_AGN$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Cuenta
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 152        Column Resorter              Column Resorter (#152)
+----------------------------------------------------------------------------------------------------
+[OK  ] 153        Column Filter                Column Filter (#153)
+----------------------------------------------------------------------------------------------------
+[OK  ] 154        Rule-based Row Filter        Rule_based Row Filter (#154)
+        REGLA: $Family$="Tarjetas de Crédito Adicional" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 155        Column Filter                Column Filter (#155)
+----------------------------------------------------------------------------------------------------
+[OK  ] 156        String Manipulation          String Manipulation (#156)
+        expression = substr($Grupo Afinidad$,0 , 3)
+        replaced_column = LOGO
+        append_column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 157        Rule-based Row Filter        Rule_based Row Filter (#157)
+        REGLA: $Novedad: Nombre / Valor$ ="ALTA ADICIONAL" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 158        Column Renamer               Column Renamer (#158)
+----------------------------------------------------------------------------------------------------
+[OK  ] 159        Joiner                       Joiner (#159)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 160        Column Filter                Column Filter (#160)
+----------------------------------------------------------------------------------------------------
+[OK  ] 161        Joiner                       Joiner (#161)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 162        Column Resorter              Column Resorter (#162)
+----------------------------------------------------------------------------------------------------
+[OK  ] 163        Rule Engine                  Rule Engine (#163)
+        REGLA: $COD_AGENCIA$=$COD_AGENCIA_MAESTRO$ =>$CODIGO DEL JEFE INMEDIATO$
+        REGLA: TRUE =>$CODIGO_JEFE_AGN$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Cuenta
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 164        String Manipulation          String Manipulation (#164)
+        expression = replace($Grupo Afinidad$,"340 - " , "")
+        replaced_column = Grupo Afinidad
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 165        Column Filter                Column Filter (#165)
+----------------------------------------------------------------------------------------------------
+[OK  ] 166        Column Renamer               Column Renamer (#166)
+----------------------------------------------------------------------------------------------------
+[OK  ] 167        Column Filter                Column Filter (#167)
+----------------------------------------------------------------------------------------------------
+[OK  ] 168        Column Resorter              Column Resorter (#168)
+----------------------------------------------------------------------------------------------------
+[OK  ] 169        Rule Engine                  Rule Engine (#169)
+        REGLA: $COD_AGENCIA$=$COD_AGENCIA_MAESTRO$ =>$CODIGO DEL JEFE INMEDIATO$
+        REGLA: TRUE =>$CODIGO_JEFE_AGN$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Producto
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 170        Joiner                       Joiner (#170)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 171        Joiner                       Joiner (#171)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = false
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 172        Rule-based Row Filter        Rule_based Row Filter (#172)
+        REGLA: $Family$="Financiamientos" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 173        Joiner                       Joiner (#173)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = false
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 174        Joiner                       Joiner (#174)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 175        Column Filter                Column Filter (#175)
+----------------------------------------------------------------------------------------------------
+[OK  ] 176        Column Filter                Column Filter (#176)
+----------------------------------------------------------------------------------------------------
+[OK  ] 177        Column Renamer               Column Renamer (#177)
+----------------------------------------------------------------------------------------------------
+[OK  ] 178        Rule Engine                  Rule Engine (#178)
+        REGLA: $COD_AGENCIA$=$COD_AGENCIA_MAESTRO$ =>$CODIGO DEL JEFE INMEDIATO$
+        REGLA: TRUE =>$CODIGO_JEFE_AGN$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Producto
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 179        Column Resorter              Column Resorter (#179)
+----------------------------------------------------------------------------------------------------
+[OK  ] 180        Column Filter                Column Filter (#180)
+----------------------------------------------------------------------------------------------------
+[OK  ] 181        Column Filter                Column Filter (#181)
+----------------------------------------------------------------------------------------------------
+[OK  ] 182        Rule Engine                  Rule Engine (#182)
+        REGLA: $COD_AGENCIA$=$COD_AGENCIA_MAESTRO$ =>$CODIGO DEL JEFE INMEDIATO$
+        REGLA: TRUE =>$CODIGO_JEFE_AGN$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Producto
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 183        Column Renamer               Column Renamer (#183)
+----------------------------------------------------------------------------------------------------
+[OK  ] 184        Column Resorter              Column Resorter (#184)
+----------------------------------------------------------------------------------------------------
+[OK  ] 185        Rule-based Row Filter        Rule_based Row Filter (#185)
+        REGLA: $Family$ IN ("Certificados de Depósito","Cuentas de Ahorro y Cheques") => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 186        Joiner                       Joiner (#186)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = false
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 187        Number to String             Number to String (#187)
+----------------------------------------------------------------------------------------------------
+[OK  ] 188        Rule Engine                  Rule Engine (#188)
+        REGLA: $COD_PRODUCTO$>"" => ""
+        new-column-name = REQUEST_NUMBER__C
+        replace-column-name = ROLLUP_TO__C
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 189        Rule-based Row Filter        Rule_based Row Filter (#189)
+        REGLA: $Validacion Minimo Requerido$="Cumple Minimo Requerido" AND $Valor_Considerar_VCP$ >"" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 190        Number to String             Number to String (#190)
+----------------------------------------------------------------------------------------------------
+[OK  ] 191        Joiner                       Joiner (#191)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 193        Rule Engine                  Rule Engine (#193)
+        REGLA: $COD_PRODUCTO$>"" => ""
+        new-column-name = REQUEST_NUMBER__C
+        replace-column-name = ROLLUP_TO__C
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 194        Column Filter                Column Filter (#194)
+----------------------------------------------------------------------------------------------------
+[OK  ] 195        Column Filter                Column Filter (#195)
+----------------------------------------------------------------------------------------------------
+[OK  ] 196        Column Renamer               Column Renamer (#196)
+----------------------------------------------------------------------------------------------------
+[OK  ] 197        Rule Engine                  Rule Engine (#197)
+        REGLA: $COD_AGENCIA$=$COD_AGENCIA_MAESTRO$ =>$CODIGO DEL JEFE INMEDIATO$
+        REGLA: TRUE =>$CODIGO_JEFE_AGN$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Producto
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 198        Rule-based Row Filter        Rule_based Row Filter (#198)
+        REGLA: $Family$ LIKE "Préstamos*" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 199        Column Resorter              Column Resorter (#199)
+----------------------------------------------------------------------------------------------------
+[OK  ] 200        Cell Splitter                Cell Splitter (#200)
+        colName = COD_PRODUCTO
+----------------------------------------------------------------------------------------------------
+[FALTA] 201        Column Filter                Column Filter (#201)
+----------------------------------------------------------------------------------------------------
+[OK  ] 202        Rule-based Row Filter        Rule_based Row Filter (#202)
+        REGLA: $Family$ LIKE "Fondos de Pensión" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 203        Rule Engine                  Rule Engine (#203)
+        REGLA: $COD_AGENCIA$=$COD_AGENCIA_MAESTRO$ =>$CODIGO DEL JEFE INMEDIATO$
+        REGLA: TRUE =>$CODIGO_JEFE_AGN$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Producto
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 205        Column Resorter              Column Resorter (#205)
+----------------------------------------------------------------------------------------------------
+[OK  ] 208        Joiner                       Joiner (#208)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 209        Column Filter                Column Filter (#209)
+----------------------------------------------------------------------------------------------------
+[OK  ] 210        Rule Engine                  Rule Engine (#210)
+        REGLA: $COD_PRODUCTO$>"" => ""
+        new-column-name = REQUEST_NUMBER__C
+        replace-column-name = ROLLUP_TO__C
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 211        Column Renamer               Column Renamer (#211)
+----------------------------------------------------------------------------------------------------
+[OK  ] 212        Column Filter                Column Filter (#212)
+----------------------------------------------------------------------------------------------------
+[OK  ] 213        Column Renamer               Column Renamer (#213)
+----------------------------------------------------------------------------------------------------
+[OK  ] 214        Rule Engine                  Rule Engine (#214)
+        REGLA: $COD_PRODUCTO$>"" => ""
+        new-column-name = REQUEST_NUMBER__C
+        replace-column-name = ROLLUP_TO__C
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 215        Rule-based Row Filter        Rule_based Row Filter (#215)
+        REGLA: $Family$ = "Seguros" => TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 216        Column Filter                Column Filter (#216)
+----------------------------------------------------------------------------------------------------
+[OK  ] 217        Rule Engine                  Rule Engine (#217)
+        REGLA: $COD_AGENCIA$=$COD_AGENCIA_MAESTRO$ =>$CODIGO DEL JEFE INMEDIATO$
+        REGLA: TRUE =>$CODIGO_JEFE_AGN$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Producto
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 218        Column Resorter              Column Resorter (#218)
+----------------------------------------------------------------------------------------------------
+[OK  ] 219        Joiner                       Joiner (#219)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 220        Column Filter                Column Filter (#220)
+----------------------------------------------------------------------------------------------------
+[OK  ] 222        Concatenate                  Concatenate (#222)
+        intersection_of_columns = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 224        Rule Engine                  Rule Engine (#224)
+        REGLA: MISSING $Name$ =>$SUBPRODUCTO2$
+        REGLA: TRUE => $Name$ 
+        new-column-name = prediction
+        replace-column-name = Name
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 225        Rule Engine                  Rule Engine (#225)
+        REGLA: MISSING $Name$ =>$LOGO$
+        REGLA: TRUE =>$Name$
+        new-column-name = prediction
+        replace-column-name = Name
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[DOC ] 226        File Reader                  File Reader (#226)
+----------------------------------------------------------------------------------------------------
+[OK  ] 227        Number to String             Number to String (#227)
+----------------------------------------------------------------------------------------------------
+[OK  ] 229        Rule Engine                  Rule Engine (#229)
+        REGLA: $Producto$="131-Extrafin Balcon" =>"EXTRAFINANCIAMIENTO"
+        REGLA: TRUE =>$Name$
+        new-column-name = ROLLUP_TO__C
+        replace-column-name = Name
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[FALTA] 231        GroupBy                      GroupBy (#231)
+        InclList[1] = ['Family']
+----------------------------------------------------------------------------------------------------
+[OK  ] 232        Rule Engine                  Rule Engine (#232)
+        REGLA: $PRODUCTO$="PENALIZACION SEGUROS"=>"PENALIZACION SEGUROS"
+        REGLA: TRUE => $Family$
+        new-column-name = prediction
+        replace-column-name = Family
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[DOC ] 235        GroupBy                      GroupBy (#235)
+        InclList[15] = ['Id Gestion 360: Número de Gestión', 'Caso: Número de Gestión', '# Orden de Empaque', 'Cuenta', 'Doc. ID Destinatario', 'Producto Logo: Valor', 'Novedad: Nombre / Valor', 'Resolución', 'Item de Entrega: Nombre / Va
+----------------------------------------------------------------------------------------------------
+[OK  ] 236        Metanodo                     Filtros Temp (#236)
+----------------------------------------------------------------------------------------------------
+[DOC ] 237        Rule Engine                  Rule Engine (#237)
+        REGLA: MISSING $Tipo$ AND $PRODUCTO$="SEGUROS" =>"Monto"
+        REGLA: TRUE => $Tipo$
+        new-column-name = prediction
+        replace-column-name = Tipo
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[DOC ] 238        Rule Engine                  Rule Engine (#238)
+        REGLA: MISSING $Family$  AND $PRODUCTO$="SEGUROS" =>"Seguros"
+        REGLA: TRUE => $Family$
+        new-column-name = prediction
+        replace-column-name = Family
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 239        String Manipulation          String Manipulation (#239)
+        expression = replace($Etapa de Gestión$,"EG-" ,"" )
+        replaced_column = Etapa de Gestión
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 240        String Manipulation          String Manipulation (#240)
+        expression = string(join("00000",string($Numero cuenta$)))
+        replaced_column = Numero cuenta
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 241        String Manipulation          String Manipulation (#241)
+        expression = string(join("00000",string($Numero cuenta$)))
+        replaced_column = Numero cuenta
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 242        Rule-based Row Filter        Rule_based Row Filter (#242)
+        REGLA: MISSING $ATTAINMENT_AMOUNT__C$ AND MISSING $MONTO_LOGRO_PARCIAL__C$ => TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 243        Rule Engine                  Rule Engine (#243)
+        REGLA: $SUBPRODUCTO$="PAF" => "PLAN ALERTA FICOHSA"
+        REGLA: TRUE =>$SUBPRODUCTO2$
+        new-column-name = prediction
+        replace-column-name = SUBPRODUCTO2
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 377        Rule-based Row Filter        Rule_based Row Filter (#377)
+        REGLA: MISSING $ACCOUNT_NUMBER__C$ => TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 382        Column Renamer               Column Renamer (#382)
+----------------------------------------------------------------------------------------------------
+[DOC ] 385        File Reader                  File Reader (#385)
+----------------------------------------------------------------------------------------------------
+[OK  ] 386        String Manipulation          String Manipulation (#386)
+        expression = replace($Gestión: Número de Gestión$,"GESTION-" ,"" )
+        replaced_column = Gestión: Número de Gestión
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 387        Joiner                       Joiner (#387)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 389        Rule Engine                  Rule Engine (#389)
+        REGLA: $SUBPRODUCTO$="PAF"=>$Etapa de Gestión: Nombre de Etapa de Gestión$
+        new-column-name = EG
+        replace-column-name = Etapa de Gestión: Nombre de Etapa de Gestión
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 390        Rule Engine                  Rule Engine (#390)
+        REGLA: $EG$>="" =>$EG$
+        REGLA: TRUE=>$Etapa de Gestión$
+        new-column-name = prediction
+        replace-column-name = Etapa de Gestión
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 391        Column Filter                Column Filter (#391)
+----------------------------------------------------------------------------------------------------
+[OK  ] 398        Rule Engine                  Rule Engine (#398)
+        REGLA: $SUBPRODUCTO$="PAF"=>"PAF"
+        REGLA: TRUE=>$SUBPRODUCTO2$
+        new-column-name = prediction
+        replace-column-name = SUBPRODUCTO2
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 400        String Manipulation          String Manipulation (#400)
+        expression = replace($Etapa de Gestión$,"EG-" ,"" )
+        replaced_column = Etapa de Gestión
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 401        Rule Engine                  Rule Engine (#401)
+        REGLA: $Etapa de Gestión$>""=>$Etapa de Gestión$
+        REGLA: TRUE=>$COD_PRODUCTO$
+        new-column-name = prediction
+        replace-column-name = COD_PRODUCTO
+        append-column = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 408        Rule-based Row Filter        Rule_based Row Filter (#408)
+        REGLA: $Estrategia_TC$="RRVAL"=> TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 410        Rule Engine                  Rule Engine (#410)
+        REGLA: $PRODUCTO$>"" => ""
+        new-column-name = Etapa de Gestión
+        replace-column-name = EG
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 412        Column Renamer               Column Renamer (#412)
+----------------------------------------------------------------------------------------------------
+[OK  ] 416        Joiner                       Joiner (#416)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = true
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[OK  ] 417        Rule-based Row Filter        Rule_based Row Filter (#417)
+        REGLA: MISSING $Username$ =>TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 418        Column Filter                Column Filter (#418)
+----------------------------------------------------------------------------------------------------
+[DOC ] 426        Excel Reader                 Excel Reader (#426)
+----------------------------------------------------------------------------------------------------
+[DOC ] 427        Excel Reader                 Excel Reader (#427)
+----------------------------------------------------------------------------------------------------
+[OK  ] 428        Joiner                       Joiner (#428)
+        compositionMode = MATCH_ALL
+        dataCellComparisonMode = STRICT
+        includeLeftUnmatchedInOutput = false
+        includeRightUnmatchedInOutput = false
+        duplicateHandling = APPEND_SUFFIX
+----------------------------------------------------------------------------------------------------
+[DOC ] 429        Sorter                       Sorter (#429)
+----------------------------------------------------------------------------------------------------
+[DOC ] 430        GroupBy                      GroupBy (#430)
+        InclList[1] = ['CODIGOAGENCIAT24']
+----------------------------------------------------------------------------------------------------
+[DOC ] 431        Rule Engine                  Rule Engine (#431)
+        REGLA: $COMENTARIO$  LIKE "*Vacaciones*" =>"Excluir"
+        new-column-name = prediction
+        replace-column-name = CATEGORIA
+        append-column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 432        Rule-based Row Filter        Rule_based Row Filter (#432)
+        REGLA: $prediction$="Excluir" => TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 452        Rule-based Row Filter        Rule_based Row Filter (#452)
+        REGLA: $IsActive$="true"=> TRUE
+        append-column = true
+        include = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 455        Rule-based Row Filter        Rule_based Row Filter (#455)
+        REGLA: MISSING $ATTAINMENT_AMOUNT__C$ AND MISSING $ATTAINMENT_QUANTITY__C$ => TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[OK  ] 458        Number to String             Number to String (#458)
+----------------------------------------------------------------------------------------------------
+[OK  ] 459        String to Number             String to Number (#459)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.23  Date-Time Configuration      Date_Time Configuration (#23)
+        granularity = SHOW_MINUTES
+        parameterName = FECHA_CORTE
+        label = LAST_REPORT_DATE__C
+        use_default_exec_time = true
+        date_time_type = LOCAL_DATE
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.26  Variable to Table Row        Variable to Table Row (#26)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.27  String Manipulation          String Manipulation (#27)
+        expression = join(substr($FECHA_CORTE$,0,8),"31")
+        replaced_column = FECHA_CORTE
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.29  Date-Time Shift              Date_Time Shift (#29)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.30  String to Date-Time          String to Date_Time (#30)
+        cancel_on_fail = true
+        locale = es-HN
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.31  Table Row to Variable        Table Row to Variable (#31)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32     Metanodo                     Mes Anterior (#32)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.32  String to Date-Time          String to Date_Time (#32)
+        cancel_on_fail = true
+        locale = es-HN
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.33  String Manipulation          String Manipulation (#33)
+        expression = join(substr($FECHA_CORTE$,0,8),"01")
+        replaced_column = FECHA_CORTE
+        append_column = true
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.34  Date-Time Shift              Date_Time Shift (#34)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.35  String to Date-Time          String to Date_Time (#35)
+        cancel_on_fail = true
+        locale = es-HN
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.36  String to Date-Time          String to Date_Time (#36)
+        cancel_on_fail = true
+        locale = es-HN
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.37  Column Renamer               Column Renamer (#37)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.38  Column Renamer               Column Renamer (#38)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.39  Table Row to Variable        Table Row to Variable (#39)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.70  Merge Variables              Merge Variables (#70)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.71  Variable to Table Row        Variable to Table Row (#71)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.73  String Manipulation -Multi Column- String Manipulation _Multi Column_ (#73)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.32.74  Table Row to Variable        Table Row to Variable (#74)
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.99     Constant Value Column        Constant Value Column (#99)
+        new-column-name = FECHA_FIN
+        date-format = dd.MM.yyyy
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.100    Constant Value Column        Constant Value Column (#100)
+        new-column-name = FECHA_CORTE
+        date-format = dd.MM.yyyy
+----------------------------------------------------------------------------------------------------
+[OK  ] 106.101    Constant Value Column        Constant Value Column (#101)
+        new-column-name = FECHA_INICIO
+        date-format = dd.MM.yyyy
+----------------------------------------------------------------------------------------------------
+[DOC ] 236.233    Rule-based Row Filter        Rule_based Row Filter (#233)
+        REGLA: $PUESTO$ IN ("EJECUTIVO DE NEGOCIO BANCA MAS ATENCION A COLABORADORES", "EJECUTIVO DE NEGOCIOS BANCA MAS") => TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[DOC ] 236.234    Rule-based Row Filter        Rule_based Row Filter (#234)
+        REGLA: MISSING $COD_EMPLEADO$ => TRUE
+        append-column = true
+        include = false
+----------------------------------------------------------------------------------------------------
+[DOC ] 236.235    Rule-based Row Filter        Rule_based Row Filter (#235)
+        REGLA: $PRODUCTO$ IN ("Cliente Digital","Cliente Nuevo Bca +","Cuenta Referida") => TRUE
+        append-column = true
+        include = false
+
+====================================================================================================
+RESUMEN
+====================================================================================================
+total nodos auditados : 179
+en codigo             : 154
+solo en markdown      : 23  -> ['1', '60', '61', '86', '96', '107', '111', '139', '146', '149', '226', '235', '237', '238', '385', '426', '427', '429', '430', '431', '236.233', '236.234', '236.235']
+sin rastro            : 2  -> ['201', '231']

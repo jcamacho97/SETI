@@ -1,0 +1,69 @@
+# ============================================================
+# DIAGNOSTICO RAMA E (Pasivos) — donde se pierden las filas
+# ============================================================
+# Se rearma el #39 desde la tabla, asi la celda corre aunque la
+# celda de las 8 ramas ya haya hecho el del df_39.
+_p39 = (spark.read.table(f"{ESQUEMA}.product_sf")
+        .filter(F.col("IsActive") == F.lit("true")))
+
+_185 = df_base_pasivos
+_186 = _185.join(
+    _p39,
+    on=((_185["Family"] == _p39["Family"]) &
+        (_185["Codigo_Categoria"] == _p39["ExternalId"])),
+    how="inner").drop(_p39["Family"])
+
+n185, n186 = _185.count(), _186.count()
+
+print("=" * 62)
+print(f"  #185  Family IN (Certif, Ctas Ahorro)   {n185:>7}   KNIME: 9475")
+print(f"  #186  INNER JOIN contra product_sf      {n186:>7}   KNIME: 9417")
+print("=" * 62)
+if n186 < 1000:
+    print("  >>> EL PROBLEMA ES EL JOIN #186. El #189 no tiene nada que ver.")
+else:
+    print("  >>> El join esta bien. El problema es el filtro #189.")
+print("=" * 62)
+
+print()
+print("  tipos de las columnas que intervienen:")
+_t = dict(_186.dtypes) if n186 else dict(_185.dtypes)
+for c in ("Codigo_Categoria", "Valor_Considerar_VCP", "Validacion_Minimo_Requerido"):
+    print(f"     {c:<30} {_t.get(c)}")
+print(f"     {'ExternalId (product_sf)':<30} {dict(_p39.dtypes).get('ExternalId')}")
+
+print()
+print("  #189 — cada condicion por separado, sobre las", n186, "filas del #186")
+_c1 = F.col("Validacion_Minimo_Requerido") == F.lit("Cumple Minimo Requerido")
+_c2 = F.col("Valor_Considerar_VCP") > F.lit("")
+_c3 = F.col("Valor_Considerar_VCP").isNotNull()
+_c4 = F.col("Valor_Considerar_VCP") > F.lit(0)
+print(f"     Validacion = 'Cumple Minimo Requerido' : {_186.filter(_c1).count():>7}")
+print(f"     VCP > \"\"        (como esta hoy)       : {_186.filter(_c2).count():>7}")
+print(f"     VCP IS NOT NULL                        : {_186.filter(_c3).count():>7}")
+print(f"     VCP > 0                                : {_186.filter(_c4).count():>7}")
+print()
+print(f"     Validacion AND VCP > \"\"   (hoy)       : {_186.filter(_c1 & _c2).count():>7}")
+print(f"     Validacion AND NOT NULL                : {_186.filter(_c1 & _c3).count():>7}   KNIME: 5330")
+print(f"     Validacion AND VCP > 0                 : {_186.filter(_c1 & _c4).count():>7}   KNIME: 5330")
+
+print()
+print("  valores de Validacion_Minimo_Requerido:")
+_186.groupBy("Validacion_Minimo_Requerido").count().orderBy(F.desc("count")).show(10, False)
+
+print("  Valor_Considerar_VCP:")
+print(f"     nulos  : {_186.filter(F.col('Valor_Considerar_VCP').isNull()).count():>7}")
+print(f"     = 0    : {_186.filter(F.col('Valor_Considerar_VCP') == 0).count():>7}")
+print(f"     > 0    : {_186.filter(F.col('Valor_Considerar_VCP') > 0).count():>7}")
+print(f"     < 0    : {_186.filter(F.col('Valor_Considerar_VCP') < 0).count():>7}")
+
+# --- si el join fuera el culpable, esto dice por que
+if n186 < 1000:
+    print()
+    print("  El join no cruza. Muestra de las dos llaves:")
+    _185.select("Family", "Codigo_Categoria").dropDuplicates().show(10, False)
+    _p39.select("Family", "ExternalId").dropDuplicates().show(10, False)
+    print("  Codigo_Categoria de la base que NO existen como ExternalId:")
+    (_185.select("Codigo_Categoria").dropDuplicates()
+     .join(_p39.select(F.col("ExternalId").alias("Codigo_Categoria")).dropDuplicates(),
+           "Codigo_Categoria", "left_anti").show(15, False))

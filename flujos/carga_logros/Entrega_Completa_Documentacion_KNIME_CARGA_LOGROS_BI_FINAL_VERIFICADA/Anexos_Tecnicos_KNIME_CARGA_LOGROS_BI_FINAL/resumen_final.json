@@ -1,0 +1,17 @@
+{
+  "final_volume_count": 30,
+  "rendered_pages_total": 2339,
+  "root_nodes": 314,
+  "internal_nodes": 50,
+  "all_nodes": 364,
+  "native_settings_xml": 358,
+  "metanodes": 6,
+  "connections_all_scopes": 407,
+  "configuration_entries": 37526,
+  "effective_rules": 176,
+  "string_manipulation_expressions": 46,
+  "joins": 34,
+  "internal_files": 370,
+  "svg_byte_identical": false,
+  "layout_qa_flags": 0
+}

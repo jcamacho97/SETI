@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <entry key="duplicateHandling" type="xstring" value="AppendSuffixAutomatic"/>
+        <entry key="compositionMode" type="xstring" value="MatchAll"/>
+        <entry key="joinMode" type="xstring" value="LeftOuterJoin"/>
+        <config key="leftTableJoinPredicate">
+            <entry key="array-size" type="xint" value="1"/>
+            <entry key="0" type="xstring" value="Numero Prestamo"/>
+        </config>
+        <config key="rightTableJoinPredicate">
+            <entry key="array-size" type="xint" value="1"/>
+            <entry key="0" type="xstring" value="CODIGO_LLAVE_PRESTAMO"/>
+        </config>
+        <entry key="suffix" type="xstring" value="(*)"/>
+        <config key="leftIncludeCols">
+            <entry key="array-size" type="xint" value="35"/>
+            <entry key="0" type="xstring" value="AGENCIA"/>
+            <entry key="1" type="xstring" value="CODIGO_AGENCIA"/>
+            <entry key="2" type="xstring" value="CODIGO_SUB_APLICACION"/>
+            <entry key="3" type="xstring" value="PRESTAMO"/>
+            <entry key="4" type="xstring" value="Numero Prestamo"/>
+            <entry key="5" type="xstring" value="DESC_MONEDA"/>
+            <entry key="6" type="xstring" value="Tipo Prestamo I"/>
+            <entry key="7" type="xstring" value="Tipo de Prestamo II"/>
+            <entry key="8" type="xstring" value="NOMBRE_CLIENTE"/>
+            <entry key="9" type="xstring" value="FECHA_APERTURA"/>
+            <entry key="10" type="xstring" value="VENCIMIENTO"/>
+            <entry key="11" type="xstring" value="TASA_TOTAL"/>
+            <entry key="12" type="xstring" value="MONTO_INICIAL"/>
+            <entry key="13" type="xstring" value="Monto Lps"/>
+            <entry key="14" type="xstring" value="CODIGO_EJECUTIVO"/>
+            <entry key="15" type="xstring" value="OFICIAL_CREDITO"/>
+            <entry key="16" type="xstring" value="Canal"/>
+            <entry key="17" type="xstring" value="AGENCIA_ORIGEN_PRESTAMO"/>
+            <entry key="18" type="xstring" value="NOMBRE_AGENCIA"/>
+            <entry key="19" type="xstring" value="CODIGO_TIPO_CREDITO"/>
+            <entry key="20" type="xstring" value="NOMBRE_TIPO_CREDITO"/>
+            <entry key="21" type="xstring" value="CODIGO_TIPO_GARANTIA"/>
+            <entry key="22" type="xstring" value="NOMBRE_GARANTIA"/>
+            <entry key="23" type="xstring" value="Cod. Opi"/>
+            <entry key="24" type="xstring" value="Nombre Empresa Opi"/>
+            <entry key="25" type="xstring" value="CODIGO_TIPO_PRESTAMO"/>
+            <entry key="26" type="xstring" value="Descripcion Tipo Prestamo"/>
+            <entry key="27" type="xstring" value="Sub - Zona"/>
+            <entry key="28" type="xstring" value="CODIGO_CLIENTE"/>
+            <entry key="29" type="xstring" value="SEGMENTO"/>
+            <entry key="30" type="xstring" value="IDENTIDAD"/>
+            <entry key="31" type="xstring" value="Genero"/>
+            <entry key="32" type="xstring" value="FECHA_APERTURA_time"/>
+            <entry key="33" type="xstring" value="VALOR_PAGO_TC_FICOHSA"/>
+            <entry key="34" type="xstring" value="CHEQUE_CAJA_TERCEROS"/>
+        </config>
+        <config key="rightIncludeCols">
+            <entry key="array-size" type="xint" value="1"/>
+            <entry key="0" type="xstring" value="CREDITO_CUENTA_LPS"/>
+        </config>
+        <entry key="leftIncludeAll" type="xboolean" value="true"/>
+        <entry key="rightIncludeAll" type="xboolean" value="false"/>
+        <entry key="rmLeftJoinCols" type="xboolean" value="false"/>
+        <entry key="rmRightJoinCols" type="xboolean" value="true"/>
+        <entry key="maxOpenFiles" type="xint" value="200"/>
+        <entry key="rowKeySeparator" type="xstring" value="_"/>
+        <entry key="enableHiLite" type="xboolean" value="false"/>
+        <entry key="numBitsInitial" type="xint" value="6"/>
+        <entry key="numBitsMaximal" type="xint" value="32"/>
+        <entry key="usedMemoryThreshold" type="xdouble" value="0.85"/>
+        <entry key="minAvailableMemory" type="xlong" value="10000000"/>
+        <entry key="memUseCollectionUsage" type="xboolean" value="true"/>
+        <entry key="version" type="xstring" value="version_3"/>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="EXECUTED"/>
+    <entry key="factory" type="xstring" value="org.knime.base.node.preproc.joiner.Joiner2NodeFactory"/>
+    <entry key="node-name" type="xstring" value="Joiner"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Base Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.base"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="4.1.3.v202005112252"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Core"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.base.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="4.1.3.v202005121100"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="Joiner (deprecated)"/>
+    <entry key="hasContent" type="xboolean" value="true"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_spec_class" type="xstring" value="org.knime.core.data.DataTableSpec"/>
+            <entry key="port_object_class" type="xstring" value="org.knime.core.node.BufferedDataTable"/>
+            <entry key="port_object_summary" type="xstring" value="Rows: 751, Cols: 39"/>
+            <entry key="port_dir_location" type="xstring" value="port_1"/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" isnull="true" value=""/>
+    </config>
+</config>

@@ -1,0 +1,32 @@
+##############################################################################
+# nb_agencias.ipynb  —  CELDA 113
+##############################################################################
+
+df_455 = df_418.filter(
+    ~(F.col("ATTAINMENT_AMOUNT__C").isNull() & F.col("ATTAINMENT_QUANTITY__C").isNull()))
+
+# [NODO KNIME 463 - String Manipulation]
+# replaceChars($ROLLUP_TO__C$, ".0", "") reemplaza la SUBCADENA ".0"
+# (confirmado con funcional: 10203.0 -> 10203). Quita el sufijo decimal
+# que arrastra CODIGODELJEFEINMEDIATO desde el CSV de la base.
+df_463 = df_455.withColumn(
+    "ROLLUP_TO__C", F.regexp_replace(F.col("ROLLUP_TO__C"), r"\.0", ""))
+
+df_agencias = df_463
+
+##############################################################################
+# nb_banca_mas.ipynb  —  CELDA 113
+##############################################################################
+
+df_456 = df_443.filter(
+    ~(F.col("ATTAINMENT_AMOUNT__C").isNull() & F.col("ATTAINMENT_QUANTITY__C").isNull()))
+
+# [NODO KNIME 462 - String Manipulation]
+# replaceChars($ROLLUP_TO__C$, ".0", "") reemplaza la SUBCADENA ".0"
+# (confirmado con funcional: 10203.0 -> 10203). Quita el sufijo decimal
+# que arrastra CODIGODELJEFEINMEDIATO desde el CSV de la base.
+df_462 = df_456.withColumn(
+    "ROLLUP_TO__C", F.regexp_replace(F.col("ROLLUP_TO__C"), r"\.0", ""))
+
+df_banca_mas = df_462
+

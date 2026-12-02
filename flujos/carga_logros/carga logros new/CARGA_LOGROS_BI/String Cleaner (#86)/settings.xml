@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <config key="columnsToClean">
+            <config key="selected_Internals">
+                <entry key="array-size" type="xint" value="11"/>
+                <entry key="0" type="xstring" value="MONTO_ORIGINAL"/>
+                <entry key="1" type="xstring" value="MONTO LPS"/>
+                <entry key="2" type="xstring" value="Valor_Considerar_VCP"/>
+                <entry key="3" type="xstring" value="Valor_Considerar_Apertura_Core"/>
+                <entry key="4" type="xstring" value="Saldo_Lps_Core_Anterior"/>
+                <entry key="5" type="xstring" value="Saldo_Lps_Core_Actual"/>
+                <entry key="6" type="xstring" value="Crecimiento_Lps_Core"/>
+                <entry key="7" type="xstring" value="Saldo_CDS_Lps_Anterior"/>
+                <entry key="8" type="xstring" value="Saldo_CDS_Lps_Actual"/>
+                <entry key="9" type="xstring" value="Saldo_Total_Lps_Anterior"/>
+                <entry key="10" type="xstring" value="Saldo_Total_Lps_Actual"/>
+            </config>
+            <entry key="mode" type="xstring" value="MANUAL"/>
+            <config key="patternFilter">
+                <entry key="pattern" type="xstring" value=""/>
+                <entry key="isCaseSensitive" type="xboolean" value="false"/>
+                <entry key="isInverted" type="xboolean" value="false"/>
+            </config>
+            <config key="manualFilter">
+                <config key="manuallySelected">
+                    <entry key="array-size" type="xint" value="11"/>
+                    <entry key="0" type="xstring" value="MONTO_ORIGINAL"/>
+                    <entry key="1" type="xstring" value="MONTO LPS"/>
+                    <entry key="2" type="xstring" value="Valor_Considerar_VCP"/>
+                    <entry key="3" type="xstring" value="Valor_Considerar_Apertura_Core"/>
+                    <entry key="4" type="xstring" value="Saldo_Lps_Core_Anterior"/>
+                    <entry key="5" type="xstring" value="Saldo_Lps_Core_Actual"/>
+                    <entry key="6" type="xstring" value="Crecimiento_Lps_Core"/>
+                    <entry key="7" type="xstring" value="Saldo_CDS_Lps_Anterior"/>
+                    <entry key="8" type="xstring" value="Saldo_CDS_Lps_Actual"/>
+                    <entry key="9" type="xstring" value="Saldo_Total_Lps_Anterior"/>
+                    <entry key="10" type="xstring" value="Saldo_Total_Lps_Actual"/>
+                </config>
+                <config key="manuallyDeselected">
+                    <entry key="array-size" type="xint" value="34"/>
+                    <entry key="0" type="xstring" value="FECHA_APERTURA"/>
+                    <entry key="1" type="xstring" value="NOMBRE_AGENCIA"/>
+                    <entry key="2" type="xstring" value="ZONA"/>
+                    <entry key="3" type="xstring" value="PRODUCTO"/>
+                    <entry key="4" type="xstring" value="SUBPRODUCTO"/>
+                    <entry key="5" type="xstring" value="SUBPRODUCTO2"/>
+                    <entry key="6" type="xstring" value="COD_PRODUCTO"/>
+                    <entry key="7" type="xstring" value="Crecimiento_Total_Lps"/>
+                    <entry key="8" type="xstring" value="Crecimiento_CDS_Lps"/>
+                    <entry key="9" type="xstring" value="MONEDA"/>
+                    <entry key="10" type="xstring" value="NOMBRE_EMPLEADO"/>
+                    <entry key="11" type="xstring" value="PUESTO"/>
+                    <entry key="12" type="xstring" value="No._IDENTIDAD"/>
+                    <entry key="13" type="xstring" value="NOMBRE_CLIENTE"/>
+                    <entry key="14" type="xstring" value="Validacion Minimo Requerido"/>
+                    <entry key="15" type="xstring" value="Validacion Moneda"/>
+                    <entry key="16" type="xstring" value="BANCA"/>
+                    <entry key="17" type="xstring" value="TIPO CLIENTE"/>
+                    <entry key="18" type="xstring" value="Cliente Digital"/>
+                    <entry key="19" type="xstring" value="Grupo Afinidad"/>
+                    <entry key="20" type="xstring" value="Descripcion Plan"/>
+                    <entry key="21" type="xstring" value="TIPO_SEGURO"/>
+                    <entry key="22" type="xstring" value="Monto Oferta"/>
+                    <entry key="23" type="xstring" value="GENERO"/>
+                    <entry key="24" type="xstring" value="TIPO_MIGRACION_SEGMENTO"/>
+                    <entry key="25" type="xstring" value="Valor_ Puntos_Digital"/>
+                    <entry key="26" type="xstring" value="Campaña análisis de crédito"/>
+                    <entry key="27" type="xstring" value="Estrategia_TC"/>
+                    <entry key="28" type="xstring" value="Motivo_Cancelacion_Seguro"/>
+                    <entry key="29" type="xstring" value="Tipo Cuenta Cobro Prima"/>
+                    <entry key="30" type="xstring" value="Validacion Penalizacion Cuentas"/>
+                    <entry key="31" type="xstring" value="Frecuencia_Pago_Prima"/>
+                    <entry key="32" type="xstring" value="NOMBRE_AGENCIA_MAESTRO"/>
+                    <entry key="33" type="xstring" value="Hubo Crecimiento"/>
+                </config>
+                <entry key="includeUnknownColumns" type="xboolean" value="false"/>
+            </config>
+            <config key="typeFilter">
+                <config key="selectedTypes">
+                    <entry key="array-size" type="xint" value="0"/>
+                </config>
+            </config>
+        </config>
+        <entry key="removeAccents" type="xboolean" value="false"/>
+        <entry key="removeNonASCII" type="xboolean" value="false"/>
+        <entry key="removeNonPrintableChars" type="xboolean" value="false"/>
+        <entry key="removeLettersCategory" type="xstring" value="NONE"/>
+        <entry key="removeNumbers" type="xboolean" value="false"/>
+        <entry key="removePunctuation" type="xboolean" value="false"/>
+        <entry key="removeSymbols" type="xboolean" value="false"/>
+        <entry key="removeCustomCharactersString" type="xstring" value="-,"/>
+        <entry key="removeAllWhitespace" type="xboolean" value="false"/>
+        <entry key="removeLeadingWhitespace" type="xboolean" value="true"/>
+        <entry key="removeTrailingWhitespace" type="xboolean" value="true"/>
+        <entry key="removeDuplicateWhitespace" type="xboolean" value="true"/>
+        <entry key="replaceLinebreakStrategy" type="xstring" value="KEEP"/>
+        <entry key="replaceSpecialWhitespaceStrategy" type="xstring" value="REPLACE_WITH_STANDARDSPACE"/>
+        <entry key="changeCasing" type="xstring" value="NO"/>
+        <entry key="changeCasingCapitalizeAfter" type="xstring" value="WHITESPACE"/>
+        <entry key="changeCasingCapitalizeAfterCharacters" type="xstring" value=""/>
+        <entry key="changeCasingCapitalizeFirstCharacter" type="xboolean" value="true"/>
+        <entry key="pad" type="xstring" value="NO"/>
+        <entry key="padMinimumStringLength" type="xint" value="1"/>
+        <entry key="padFillCharacter" type="xstring" value="_"/>
+        <entry key="output" type="xstring" value="REPLACE"/>
+        <entry key="outputSuffix" type="xstring" value=" (Cleaned)"/>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="EXECUTED"/>
+    <entry key="factory" type="xstring" value="org.knime.base.node.preproc.stringcleaner.StringCleanerNodeFactory"/>
+    <entry key="node-name" type="xstring" value="String Cleaner"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Base Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.base"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.2.4.v202405041851"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Base nodes"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.base.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.2.4.v202405041851"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="String Cleaner"/>
+    <entry key="hasContent" type="xboolean" value="true"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_spec_class" type="xstring" value="org.knime.core.data.DataTableSpec"/>
+            <entry key="port_object_class" type="xstring" value="org.knime.core.node.BufferedDataTable"/>
+            <entry key="port_object_summary" type="xstring" value="Rows: 47002, Cols: 79"/>
+            <entry key="port_dir_location" type="xstring" value="port_1"/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" value="b052df71-6c5c-4b9f-98da-ad418384e6f5"/>
+    </config>
+</config>

@@ -1,0 +1,38 @@
+##############################################################################
+# nb_agencias.ipynb  —  CELDA 34
+##############################################################################
+
+df_241 = df_150.withColumn(
+    "Numero_cuenta", F.concat(F.lit("00000"), F.col("Numero_cuenta").cast("string")))
+# 408: en el origen "RRVAL" viene con 2 caracteres invisibles de mas
+# (mide 7 y no 5). El File Reader de KNIME los recorta al leer, nuestra
+# ingesta no, asi que se normaliza aca antes de comparar.
+df_408 = df_241.filter(
+    ~(F.regexp_replace(F.col("Estrategia_TC"), r"\s+", "") == "RRVAL")
+    | F.col("Estrategia_TC").isNull())
+df_412 = (df_408
+          .withColumnRenamed("FECHA_CORTE", "LAST_REPORT_DATE__C")
+          .withColumnRenamed("FECHA_FIN", "END_DATE__C")
+          .withColumnRenamed("FECHA_INICIO", "START_DATE__C"))
+print(f"[INFO] #412: {df_412.count()} filas, {len(df_412.columns)} columnas"
+      "   [KNIME: 9409 x 84 | extracto actual: 13203 x 84]")
+
+##############################################################################
+# nb_banca_mas.ipynb  —  CELDA 34
+##############################################################################
+
+df_290 = df_271.withColumn(
+    "Numero_cuenta", F.concat(F.lit("00000"), F.col("Numero_cuenta").cast("string")))
+# 409: en el origen "RRVAL" viene con 2 caracteres invisibles de mas
+# (mide 7 y no 5). El File Reader de KNIME los recorta al leer, nuestra
+# ingesta no, asi que se normaliza aca antes de comparar.
+df_409 = df_290.filter(
+    ~(F.regexp_replace(F.col("Estrategia_TC"), r"\s+", "") == "RRVAL")
+    | F.col("Estrategia_TC").isNull())
+df_413 = (df_409
+          .withColumnRenamed("FECHA_CORTE", "LAST_REPORT_DATE__C")
+          .withColumnRenamed("FECHA_FIN", "END_DATE__C")
+          .withColumnRenamed("FECHA_INICIO", "START_DATE__C"))
+print(f"[INFO] #413: {df_413.count()} filas, {len(df_413.columns)} columnas"
+      "   [KNIME: 9409 x 84]")
+

@@ -1,0 +1,49 @@
+# ============================================================
+# DIAGNOSTICO: las 5 filas que sobran en Tarjetas de Credito
+# ============================================================
+CASOS = ["35347341", "35642275", "35282679", "35297749", "35355124"]
+
+# 1) de que rama salen
+for t in ("salida_agencias", "salida_banca_mas"):
+    n = (spark.read.table(f"{ESQUEMA}.{t}")
+         .filter(F.col("REQUEST_NUMBER__C").isin(CASOS)).count())
+    print(f"[rama] {t:<20} {n} de los 5")
+
+# 2) por donde pasan en el tronco. COD_PRODUCTO es el numero de caso.
+print()
+print("  nodo                                filas de los 5   comentario")
+print("  " + "-" * 74)
+ETAPAS = [
+    ("df_412", "412 base + fechas + importes",      "arranque del tronco"),
+    ("df_95",  "95  join con el jefe de agencia",   "LEFT, no deberia perder"),
+    ("df_304" if "df_304" in dir() else "df_236",
+               "236 Filtros Temp (metanodo)",       "puesto / cod_empleado / producto"),
+    ("df_6",   "6   join con familia_productos",    "LEFT, no deberia perder"),
+    ("df_112", "112 relleno de Family y Tipo",      "fin de la fase 3"),
+]
+_prev = None
+for var, et, com in ETAPAS:
+    d = eval(var)
+    n = d.filter(F.col("COD_PRODUCTO").isin(CASOS)).count()
+    marca = "  <<< AQUI SE CAERIAN" if (_prev is not None and n < _prev) else ""
+    print(f"  {et:<36} {n:>3} de 5          {com}{marca}")
+    _prev = n
+
+# 3) el detalle de esas filas al entrar al tronco
+print()
+print("  columnas que usan los filtros del tronco:")
+(df_412.filter(F.col("COD_PRODUCTO").isin(CASOS))
+ .select("COD_PRODUCTO", "PUESTO", "COD_EMPLEADO", "PRODUCTO", "SUBPRODUCTO",
+         "SUBPRODUCTO2", "Estrategia_TC", "FECHA_APERTURA", "Grupo_Afinidad")
+ .show(10, truncate=False))
+
+# 4) la cola: 377 (ACCOUNT_NUMBER), 416/417 (Username), 455 (sin monto)
+print("  cola del flujo:")
+for var, et in (("df_227", "227 number to string"), ("df_377", "377 sin ACCOUNT_NUMBER"),
+                ("df_416", "416 join con user_sf"), ("df_417", "417 sin Username"),
+                ("df_455", "455 sin monto ni cantidad")):
+    try:
+        n = eval(var).filter(F.col("REQUEST_NUMBER__C").isin(CASOS)).count()
+        print(f"     {et:<32} {n} de 5")
+    except Exception as e:
+        print(f"     {et:<32} (no disponible: {type(e).__name__})")

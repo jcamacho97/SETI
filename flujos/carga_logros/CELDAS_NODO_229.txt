@@ -1,0 +1,198 @@
+##############################################################################
+# nb_ingesta_fuentes.ipynb  —  CELDA 5  —  COLS_carga_de_logros
+##############################################################################
+
+COLS_carga_de_logros = [
+    ("Gestión: Número de Gestión","Gestion_Numero_de_Gestion","string"),
+    ("Info_Cuenta",               "Info_Cuenta",              "long"),
+    ("Nombre de Gestión",         "Nombre_de_Gestion",        "string"),
+    ("Producto",                  "Producto",                 "string"),
+]
+
+CABECERA_carga_de_logros = [
+    "Gestión: Número de Gestión", "Info_Cuenta", "Logo", "Nombre de Gestión", "Producto"
+]
+
+df_carga_de_logros = crear_tabla(
+        "carga_de_logros",
+        "Carga_de_Logros.csv",
+        COLS_carga_de_logros,
+        CABECERA_carga_de_logros,
+        encoding="windows-1252")
+
+##############################################################################
+# nb_agencias.ipynb  —  CELDA 75  —  cabecera de Financiamientos
+##############################################################################
+
+# 172: Family = Financiamientos
+# 173: INNER JOIN contra carga_de_logros por COD_PRODUCTO
+df_172 = df_112.filter(F.col("Family") == "Financiamientos")
+df_base_financiamientos = df_172.join(
+    df_65.select("Gestion_Numero_de_Gestion", "Info_Cuenta",
+                "Nombre_de_Gestion", "Producto"),
+    df_172["COD_PRODUCTO"] == df_65["Gestion_Numero_de_Gestion"], "inner")
+
+##############################################################################
+# nb_agencias.ipynb  —  CELDA 86  —  build_rama_financiamientos (#229)
+##############################################################################
+
+# ==============================================================================
+#  RAMA B — FINANCIAMIENTOS
+#    (Nodos 174 -> 229 -> 176 -> 178 -> 177 -> 179 -> 175)
+#    Sale hacia el Concatenate (222) por el puerto 4.
+# ==============================================================================
+def build_rama_financiamientos() -> DataFrame:
+    # [NODO KNIME 174 - Joiner] LEFT OUTER
+    # left (externo, df_base_financiamientos): Family, SUBPRODUCTO2
+    # right (df_39): Family, Name
+    df_174 = df_base_financiamientos.join(
+        df_39,
+        on=(
+            (df_base_financiamientos["Family"] == df_39["Family"]) &
+            (df_base_financiamientos["SUBPRODUCTO2"] == df_39["Name"])
+        ),
+        how="left"
+    ).drop(df_39["Family"])
+
+    # [NODO KNIME 229 - Rule Engine] (append_column=false -> REEMPLAZA
+    # "Nombre de Gestion"). Clasifica el financiamiento por el codigo de producto.
+    # El 65 ya quito el prefijo "340-", asi que llegan las formas cortas; las largas
+    # quedan por si el dato viene sin limpiar.
+    CLASIF_229 = {
+        "131-Extrafin Balcon": "EXTRAFINANCIAMIENTO",
+        "131-Extrafin Bco":    "EXTRAFINANCIAMIENTO",
+        "340-132-Cuota Facil": "INTRAFINANCIAMIENTO",
+        "132-Intrafin Bco":    "INTRAFINANCIAMIENTO",
+        "132-Cuota Facil":     "INTRAFINANCIAMIENTO",
+        "342-570-PIL Turbo":   "PIL TURBO",
+        "570-PIL Turbo":       "PIL TURBO",
+    }
+    df_229 = df_174.withColumn(
+        "Nombre_de_Gestion",
+        F.coalesce(
+            *[F.when(F.col("Producto") == F.lit(k), F.lit(v))
+              for k, v in CLASIF_229.items()],
+            F.col("Nombre_de_Gestion"))
+    )
+    del df_174
+
+    # [NODO KNIME 176 - Column Filter]
+    df_176 = select_existentes(df_229, 
+        "Caso_Numero_de_Gestion", "Cuenta", "FECHA_FIN", "FECHA_CORTE", "FECHA_INICIO",
+        "COD_AGENCIA", "COD_EMPLEADO", "PERFIL", "COD_AGENCIA_MAESTRO",
+        "CODIGO_DEL_JEFE_INMEDIATO", "END_DATE__C", "LAST_REPORT_DATE__C",
+        "START_DATE__C", "ATTAINMENT_QUANTITY__C", "ATTAINMENT_QUANTITY_PARTIAL__C",
+        "CURRENCYISOCODE", "ATTAINMENT_AMOUNT__C", "MONTO_LOGRO_PARCIAL__C",
+        "CODIGO_JEFE_AGN", "Family", "Gestion_Numero_de_Gestion", "Info_Cuenta",
+        "Producto", "Name"
+    )
+    del df_229
+
+    # [NODO KNIME 178 - Rule Engine] -> ver helper add_rollup_to_c()
+    df_178 = add_rollup_to_c(df_176)
+    del df_176
+
+    # [NODO KNIME 177 - Column Renamer]
+    df_177 = (df_178
+              .withColumnRenamed("Info_Cuenta", "CUSTOMER_ID__C")
+              .withColumnRenamed("Family", "FAMILIA_PRODUCTO_C")
+              .withColumnRenamed("Gestion_Numero_de_Gestion", "REQUEST_NUMBER__C")
+              .withColumnRenamed("COD_AGENCIA", "BRANCH_UNIT_CODE__C")
+              .withColumnRenamed("COD_EMPLEADO", "BRANCH_UNIT_BUSINESS_MEMBER__C")
+              .withColumnRenamed("PERFIL", "ACCOUNT_NUMBER__C")
+              .withColumnRenamed("Name", "PRODUCTO"))
+    del df_178
+
+    # [NODO KNIME 179 - Column Resorter] + [NODO KNIME 175 - Column Filter]
+    df_175 = finalize_branch(df_177)
+    del df_177
+    return df_175
+
+##############################################################################
+# nb_banca_mas.ipynb  —  CELDA 75  —  cabecera de Financiamientos
+##############################################################################
+
+# 361: Family = Financiamientos
+# 364: INNER JOIN contra carga_de_logros por COD_PRODUCTO
+df_361 = df_298.filter(F.col("Family") == "Financiamientos")
+df_base_financiamientos = df_361.join(
+    df_288.select("Gestion_Numero_de_Gestion", "Info_Cuenta",
+                "Nombre_de_Gestion", "Producto"),
+    df_361["COD_PRODUCTO"] == df_288["Gestion_Numero_de_Gestion"], "inner")
+
+##############################################################################
+# nb_banca_mas.ipynb  —  CELDA 86  —  build_rama_financiamientos (#345)
+##############################################################################
+
+# ==============================================================================
+#  RAMA B — FINANCIAMIENTOS
+#    (Nodos 174 -> 229 -> 176 -> 178 -> 177 -> 179 -> 175)
+#    Sale hacia el Concatenate (222) por el puerto 4.
+# ==============================================================================
+def build_rama_financiamientos() -> DataFrame:
+    # [NODO KNIME 363 - Joiner] LEFT OUTER
+    # left (externo, df_base_financiamientos): Family, SUBPRODUCTO2
+    # right (df_260): Family, Name
+    df_363 = df_base_financiamientos.join(
+        df_260,
+        on=(
+            (df_base_financiamientos["Family"] == df_260["Family"]) &
+            (df_base_financiamientos["SUBPRODUCTO2"] == df_260["Name"])
+        ),
+        how="left"
+    ).drop(df_260["Family"])
+
+    # [NODO KNIME 345 - Rule Engine] (append_column=false -> REEMPLAZA
+    # "Nombre de Gestion"). Clasifica el financiamiento por el codigo de producto.
+    # El 65 ya quito el prefijo "340-", asi que llegan las formas cortas; las largas
+    # quedan por si el dato viene sin limpiar.
+    CLASIF_345 = {
+        "131-Extrafin Balcon": "EXTRAFINANCIAMIENTO",
+        "131-Extrafin Bco":    "EXTRAFINANCIAMIENTO",
+        "340-132-Cuota Facil": "INTRAFINANCIAMIENTO",
+        "132-Intrafin Bco":    "INTRAFINANCIAMIENTO",
+        "132-Cuota Facil":     "INTRAFINANCIAMIENTO",
+        "342-570-PIL Turbo":   "PIL TURBO",
+        "570-PIL Turbo":       "PIL TURBO",
+    }
+    df_345 = df_363.withColumn(
+        "Nombre_de_Gestion",
+        F.coalesce(
+            *[F.when(F.col("Producto") == F.lit(k), F.lit(v))
+              for k, v in CLASIF_345.items()],
+            F.col("Nombre_de_Gestion"))
+    )
+    del df_363
+
+    # [NODO KNIME 349 - Column Filter]
+    df_349 = select_existentes(df_345, 
+        "Caso_Numero_de_Gestion", "Cuenta", "FECHA_FIN", "FECHA_CORTE", "FECHA_INICIO",
+        "COD_AGENCIA", "COD_EMPLEADO", "PERFIL", "COD_AGENCIA_MAESTRO",
+        "CODIGO_DEL_JEFE_INMEDIATO", "END_DATE__C", "LAST_REPORT_DATE__C",
+        "START_DATE__C", "ATTAINMENT_QUANTITY__C", "ATTAINMENT_QUANTITY_PARTIAL__C",
+        "CURRENCYISOCODE", "ATTAINMENT_AMOUNT__C", "MONTO_LOGRO_PARCIAL__C",
+        "CODIGO_JEFE_AGN", "Family", "Gestion_Numero_de_Gestion", "Info_Cuenta",
+        "Producto", "Name"
+    )
+    del df_345
+
+    # [NODO KNIME 352 - Rule Engine] -> ver helper add_rollup_to_c()
+    df_352 = add_rollup_to_c(df_349)
+    del df_349
+
+    # [NODO KNIME 354 - Column Renamer]
+    df_354 = (df_352
+              .withColumnRenamed("Info_Cuenta", "CUSTOMER_ID__C")
+              .withColumnRenamed("Family", "FAMILIA_PRODUCTO_C")
+              .withColumnRenamed("Gestion_Numero_de_Gestion", "REQUEST_NUMBER__C")
+              .withColumnRenamed("COD_AGENCIA", "BRANCH_UNIT_CODE__C")
+              .withColumnRenamed("COD_EMPLEADO", "BRANCH_UNIT_BUSINESS_MEMBER__C")
+              .withColumnRenamed("PERFIL", "ACCOUNT_NUMBER__C")
+              .withColumnRenamed("Name", "PRODUCTO"))
+    del df_352
+
+    # [NODO KNIME 357 - Column Resorter] + [NODO KNIME 350 - Column Filter]
+    df_350 = finalize_branch(df_354)
+    del df_354
+    return df_350
+

@@ -1,0 +1,336 @@
+################################################################################
+# nb_ingesta_fuentes.ipynb   —   CELDA 3
+# COLS_base_productividad — PERFIL pasa a string
+################################################################################
+
+COLS_base_productividad = [
+    ("FECHA_APERTURA",                "FECHA_APERTURA",                "string"),
+    ("COD_AGENCIA",                   "COD_AGENCIA",                   "long"),
+    ("PRODUCTO",                      "PRODUCTO",                      "string"),
+    ("SUBPRODUCTO",                   "SUBPRODUCTO",                   "string"),
+    ("SUBPRODUCTO2",                  "SUBPRODUCTO2",                  "string"),
+    ("COD_PRODUCTO",                  "COD_PRODUCTO",                  "string"),
+    ("MONTO_ORIGINAL",                "MONTO_ORIGINAL",                "string"),
+    ("MONTO LPS",                     "MONTO_LPS",                     "string"),
+    ("Valor_Considerar_VCP",          "Valor_Considerar_VCP",          "string"),
+    ("Crecimiento_Lps_Core",          "Crecimiento_Lps_Core",          "string"),
+    ("MONEDA",                        "MONEDA",                        "string"),
+    ("COD_EMPLEADO",                  "COD_EMPLEADO",                  "int"),
+    ("PUESTO",                        "PUESTO",                        "string"),
+    ("PERFIL",                        "PERFIL",                        "string"),
+    ("TARGET",                        "TARGET",                        "int"),
+    ("Validacion Minimo Requerido",   "Validacion_Minimo_Requerido",   "string"),
+    ("Codigo_Categoria",              "Codigo_Categoria",              "int"),
+    ("Grupo Afinidad",                "Grupo_Afinidad",                "string"),
+    ("Estrategia_TC",                 "Estrategia_TC",                 "string"),
+    ("COD_AGENCIA_MAESTRO",           "COD_AGENCIA_MAESTRO",           "long"),
+    ("Valor_Considerar_Apertura_Core","Valor_Considerar_Apertura_Core","string"),
+    ("Saldo_Lps_Core_Anterior",       "Saldo_Lps_Core_Anterior",       "string"),
+    ("Saldo_Lps_Core_Actual",         "Saldo_Lps_Core_Actual",         "string"),
+    ("Saldo_CDS_Lps_Anterior",        "Saldo_CDS_Lps_Anterior",        "string"),
+    ("Saldo_CDS_Lps_Actual",          "Saldo_CDS_Lps_Actual",          "string"),
+    ("Saldo_Total_Lps_Anterior",      "Saldo_Total_Lps_Anterior",      "string"),
+    ("Saldo_Total_Lps_Actual",        "Saldo_Total_Lps_Actual",        "string"),
+    ("Numero cuenta",                 "Numero_cuenta",                 "long"),
+    ("CODIGODELJEFEINMEDIATO",        "CODIGODELJEFEINMEDIATO",        "int"),
+]
+
+CABECERA_base_productividad = [
+    "FECHA_APERTURA", "AÑO", "MES", "COD_AGENCIA", "NOMBRE_AGENCIA", "ZONA", "PRODUCTO",
+    "SUBPRODUCTO", "SUBPRODUCTO2", "COD_PRODUCTO", "MONTO_ORIGINAL", "MONTO LPS",
+    "Valor_Considerar_VCP", "Crecimiento_Lps_Core", "Crecimiento_CDS_Lps",
+    "Crecimiento_Total_Lps", "MONEDA", "COD_EMPLEADO", "NOMBRE_EMPLEADO", "PUESTO", "PERFIL",
+    "No._IDENTIDAD", "NOMBRE_CLIENTE", "TARGET", "DIA", "Validacion Minimo Requerido",
+    "Validacion Moneda", "BANCA", "TIPO CLIENTE", "Cliente Digital", "Codigo_Categoria",
+    "Grupo Afinidad", "Descripcion Plan", "TASA_PRESTAMO", "CODIGO_TIPO_GARANTIA",
+    "CODIGO_TIPO_PRESTAMO", "TIPO_SEGURO", "Valor Prima", "Monto Oferta",
+    "Porcentaje de Oferta Aceptado", "GENERO", "TIPO_MIGRACION_SEGMENTO",
+    "Valor_ Puntos_Digital", "Campaña análisis de crédito", "Estrategia_TC",
+    "Motivo_Cancelacion_Seguro", "Tipo Cuenta Cobro Prima", "Porcentaje a Penalizar",
+    "Validacion Penalizacion Cuentas", "Frecuencia_Pago_Prima", "COD_AGENCIA_MAESTRO",
+    "NOMBRE_AGENCIA_MAESTRO", "No_Cuentas_Moneda", "No_Cuentas_D+",
+    "Valor_Considerar_Apertura_Core", "Saldo_Lps_Core_Anterior", "Saldo_Lps_Core_Actual",
+    "Saldo_CDS_Lps_Anterior", "Saldo_CDS_Lps_Actual", "Saldo_Total_Lps_Anterior",
+    "Saldo_Total_Lps_Actual", "Hubo Crecimiento", "Numero cuenta", "CODIGODELJEFEINMEDIATO",
+    "Total_Cuenta_Moneda_Referida", "Total_Cuenta_D+_Referida",
+    "Saldo_Lps_Core_Actual_Referida", "Saldo_Core_Lps_Anterior_Referida",
+    "Crecimiento_Saldo_Lps_Core_referida", "Forma_Ingreso_Seguro", "Tipo Cuenta",
+    "Cliente Tiene TD", "Cliente con TD y Digital", "Cuenta Referida por Caja",
+    "Validacion Pensionados"
+]
+
+df_base_productividad = crear_tabla(
+        "base_productividad",
+        "Base_productividad.csv",
+        COLS_base_productividad,
+        CABECERA_base_productividad)
+
+################################################################################
+# nb_ingesta_fuentes.ipynb   —   CELDA 5
+# COLS_carga_de_logros — se agrega Nombre de Gestión
+################################################################################
+
+COLS_carga_de_logros = [
+    ("Gestión: Número de Gestión","Gestion_Numero_de_Gestion","string"),
+    ("Info_Cuenta",               "Info_Cuenta",              "long"),
+    ("Nombre de Gestión",         "Nombre_de_Gestion",        "string"),
+    ("Producto",                  "Producto",                 "string"),
+]
+
+CABECERA_carga_de_logros = [
+    "Gestión: Número de Gestión", "Info_Cuenta", "Logo", "Nombre de Gestión", "Producto"
+]
+
+df_carga_de_logros = crear_tabla(
+        "carga_de_logros",
+        "Carga_de_Logros.csv",
+        COLS_carga_de_logros,
+        CABECERA_carga_de_logros,
+        encoding="windows-1252")
+
+################################################################################
+# nb_agencias.ipynb   —   CELDA 75
+# Fase 5 — cabecera de Financiamientos
+################################################################################
+
+# 172: Family = Financiamientos
+# 173: INNER JOIN contra carga_de_logros por COD_PRODUCTO
+df_172 = df_112.filter(F.col("Family") == "Financiamientos")
+df_base_financiamientos = df_172.join(
+    df_65.select("Gestion_Numero_de_Gestion", "Info_Cuenta",
+                "Nombre_de_Gestion", "Producto"),
+    df_172["COD_PRODUCTO"] == df_65["Gestion_Numero_de_Gestion"], "inner")
+
+################################################################################
+# nb_agencias.ipynb   —   CELDA 86
+# Fase 6 — build_rama_financiamientos (#229 → #174)
+################################################################################
+
+# ==============================================================================
+#  RAMA B — FINANCIAMIENTOS
+#    (Nodos 229 -> 174 -> 176 -> ...)
+#    Sale hacia el Concatenate (222) por el puerto 4.
+# ==============================================================================
+def build_rama_financiamientos() -> DataFrame:
+    # [NODO KNIME 229 - Rule Engine] (append_column=false -> REEMPLAZA
+    # "Nombre de Gestion"). Clasifica el financiamiento por codigo de producto.
+    # Va ANTES del Joiner: su resultado es la llave izquierda del 174.
+    # El 65 ya quito el prefijo "340-", las formas largas quedan por si acaso.
+    CLASIF_229 = {
+        "131-Extrafin Balcon": "EXTRAFINANCIAMIENTO",
+        "131-Extrafin Bco":    "EXTRAFINANCIAMIENTO",
+        "340-132-Cuota Facil": "INTRAFINANCIAMIENTO",
+        "132-Intrafin Bco":    "INTRAFINANCIAMIENTO",
+        "132-Cuota Facil":     "INTRAFINANCIAMIENTO",
+        "342-570-PIL Turbo":   "PIL TURBO",
+        "570-PIL Turbo":       "PIL TURBO",
+    }
+    df_229 = df_base_financiamientos.withColumn(
+        "Nombre_de_Gestion",
+        F.coalesce(
+            *[F.when(F.col("Producto") == F.lit(k), F.lit(v))
+              for k, v in CLASIF_229.items()],
+            F.col("Nombre_de_Gestion"))
+    )
+
+    # [NODO KNIME 174 - Joiner] LEFT OUTER
+    # left  (df_229) : Family, Nombre_de_Gestion
+    # right (df_39) : Family, Name
+    df_174 = df_229.join(
+        df_39,
+        on=(
+            (df_229["Family"] == df_39["Family"]) &
+            (df_229["Nombre_de_Gestion"] == df_39["Name"])
+        ),
+        how="left"
+    ).drop(df_39["Family"])
+    del df_229
+
+    # [NODO KNIME 176 - Column Filter]
+    df_176 = select_existentes(df_174, 
+        "Caso_Numero_de_Gestion", "Cuenta", "FECHA_FIN", "FECHA_CORTE", "FECHA_INICIO",
+        "COD_AGENCIA", "COD_EMPLEADO", "PERFIL", "COD_AGENCIA_MAESTRO",
+        "CODIGO_DEL_JEFE_INMEDIATO", "END_DATE__C", "LAST_REPORT_DATE__C",
+        "START_DATE__C", "ATTAINMENT_QUANTITY__C", "ATTAINMENT_QUANTITY_PARTIAL__C",
+        "CURRENCYISOCODE", "ATTAINMENT_AMOUNT__C", "MONTO_LOGRO_PARCIAL__C",
+        "CODIGO_JEFE_AGN", "Family", "Gestion_Numero_de_Gestion", "Info_Cuenta",
+        "Producto", "Name"
+    )
+    del df_174
+
+    # [NODO KNIME 178 - Rule Engine] -> ver helper add_rollup_to_c()
+    df_178 = add_rollup_to_c(df_176)
+    del df_176
+
+    # [NODO KNIME 177 - Column Renamer]
+    df_177 = (df_178
+              .withColumnRenamed("Info_Cuenta", "CUSTOMER_ID__C")
+              .withColumnRenamed("Family", "FAMILIA_PRODUCTO_C")
+              .withColumnRenamed("Gestion_Numero_de_Gestion", "REQUEST_NUMBER__C")
+              .withColumnRenamed("COD_AGENCIA", "BRANCH_UNIT_CODE__C")
+              .withColumnRenamed("COD_EMPLEADO", "BRANCH_UNIT_BUSINESS_MEMBER__C")
+              .withColumnRenamed("PERFIL", "ACCOUNT_NUMBER__C")
+              .withColumnRenamed("Name", "PRODUCTO"))
+    del df_178
+
+    # [NODO KNIME 179 - Column Resorter] + [NODO KNIME 175 - Column Filter]
+    df_175 = finalize_branch(df_177)
+    del df_177
+    return df_175
+
+################################################################################
+# nb_agencias.ipynb   —   CELDA 113
+# Fase 8 — cierre + nodo nuevo #463
+################################################################################
+
+df_455 = df_418.filter(
+    ~(F.col("ATTAINMENT_AMOUNT__C").isNull() & F.col("ATTAINMENT_QUANTITY__C").isNull()))
+
+# [NODO KNIME 463 - String Manipulation]
+# replaceChars($ROLLUP_TO__C$, ".0", "") borra CADA caracter de la
+# lista, no la subcadena: quita todos los puntos Y todos los ceros.
+# Ver el punto 22 de pendientestecnicos.md.
+df_463 = df_455.withColumn(
+    "ROLLUP_TO__C", F.regexp_replace(F.col("ROLLUP_TO__C"), "[.0]", ""))
+
+df_agencias = df_463
+
+################################################################################
+# nb_banca_mas.ipynb   —   CELDA 75
+# Fase 5 — cabecera de Financiamientos
+################################################################################
+
+# 361: Family = Financiamientos
+# 364: INNER JOIN contra carga_de_logros por COD_PRODUCTO
+df_361 = df_298.filter(F.col("Family") == "Financiamientos")
+df_base_financiamientos = df_361.join(
+    df_288.select("Gestion_Numero_de_Gestion", "Info_Cuenta",
+                "Nombre_de_Gestion", "Producto"),
+    df_361["COD_PRODUCTO"] == df_288["Gestion_Numero_de_Gestion"], "inner")
+
+################################################################################
+# nb_banca_mas.ipynb   —   CELDA 86
+# Fase 6 — build_rama_financiamientos (#345 → #363)
+################################################################################
+
+# ==============================================================================
+#  RAMA B — FINANCIAMIENTOS
+#    (Nodos 345 -> 363 -> 349 -> ...)
+#    Sale hacia el Concatenate (222) por el puerto 4.
+# ==============================================================================
+def build_rama_financiamientos() -> DataFrame:
+    # [NODO KNIME 345 - Rule Engine] (append_column=false -> REEMPLAZA
+    # "Nombre de Gestion"). Clasifica el financiamiento por codigo de producto.
+    # Va ANTES del Joiner: su resultado es la llave izquierda del 363.
+    # El 288 ya quito el prefijo "340-", las formas largas quedan por si acaso.
+    CLASIF_345 = {
+        "131-Extrafin Balcon": "EXTRAFINANCIAMIENTO",
+        "131-Extrafin Bco":    "EXTRAFINANCIAMIENTO",
+        "340-132-Cuota Facil": "INTRAFINANCIAMIENTO",
+        "132-Intrafin Bco":    "INTRAFINANCIAMIENTO",
+        "132-Cuota Facil":     "INTRAFINANCIAMIENTO",
+        "342-570-PIL Turbo":   "PIL TURBO",
+        "570-PIL Turbo":       "PIL TURBO",
+    }
+    df_345 = df_base_financiamientos.withColumn(
+        "Nombre_de_Gestion",
+        F.coalesce(
+            *[F.when(F.col("Producto") == F.lit(k), F.lit(v))
+              for k, v in CLASIF_345.items()],
+            F.col("Nombre_de_Gestion"))
+    )
+
+    # [NODO KNIME 363 - Joiner] LEFT OUTER
+    # left  (df_345) : Family, Nombre_de_Gestion
+    # right (df_260) : Family, Name
+    df_363 = df_345.join(
+        df_260,
+        on=(
+            (df_345["Family"] == df_260["Family"]) &
+            (df_345["Nombre_de_Gestion"] == df_260["Name"])
+        ),
+        how="left"
+    ).drop(df_260["Family"])
+    del df_345
+
+    # [NODO KNIME 349 - Column Filter]
+    df_349 = select_existentes(df_363, 
+        "Caso_Numero_de_Gestion", "Cuenta", "FECHA_FIN", "FECHA_CORTE", "FECHA_INICIO",
+        "COD_AGENCIA", "COD_EMPLEADO", "PERFIL", "COD_AGENCIA_MAESTRO",
+        "CODIGO_DEL_JEFE_INMEDIATO", "END_DATE__C", "LAST_REPORT_DATE__C",
+        "START_DATE__C", "ATTAINMENT_QUANTITY__C", "ATTAINMENT_QUANTITY_PARTIAL__C",
+        "CURRENCYISOCODE", "ATTAINMENT_AMOUNT__C", "MONTO_LOGRO_PARCIAL__C",
+        "CODIGO_JEFE_AGN", "Family", "Gestion_Numero_de_Gestion", "Info_Cuenta",
+        "Producto", "Name"
+    )
+    del df_363
+
+    # [NODO KNIME 352 - Rule Engine] -> ver helper add_rollup_to_c()
+    df_352 = add_rollup_to_c(df_349)
+    del df_349
+
+    # [NODO KNIME 354 - Column Renamer]
+    df_354 = (df_352
+              .withColumnRenamed("Info_Cuenta", "CUSTOMER_ID__C")
+              .withColumnRenamed("Family", "FAMILIA_PRODUCTO_C")
+              .withColumnRenamed("Gestion_Numero_de_Gestion", "REQUEST_NUMBER__C")
+              .withColumnRenamed("COD_AGENCIA", "BRANCH_UNIT_CODE__C")
+              .withColumnRenamed("COD_EMPLEADO", "BRANCH_UNIT_BUSINESS_MEMBER__C")
+              .withColumnRenamed("PERFIL", "ACCOUNT_NUMBER__C")
+              .withColumnRenamed("Name", "PRODUCTO"))
+    del df_352
+
+    # [NODO KNIME 357 - Column Resorter] + [NODO KNIME 350 - Column Filter]
+    df_350 = finalize_branch(df_354)
+    del df_354
+    return df_350
+
+################################################################################
+# nb_banca_mas.ipynb   —   CELDA 113
+# Fase 8 — cierre + nodo nuevo #462
+################################################################################
+
+df_456 = df_443.filter(
+    ~(F.col("ATTAINMENT_AMOUNT__C").isNull() & F.col("ATTAINMENT_QUANTITY__C").isNull()))
+
+# [NODO KNIME 462 - String Manipulation]
+# replaceChars($ROLLUP_TO__C$, ".0", "") borra CADA caracter de la
+# lista, no la subcadena: quita todos los puntos Y todos los ceros.
+# Ver el punto 22 de pendientestecnicos.md.
+df_462 = df_456.withColumn(
+    "ROLLUP_TO__C", F.regexp_replace(F.col("ROLLUP_TO__C"), "[.0]", ""))
+
+df_banca_mas = df_462
+
+################################################################################
+# nb_union_carga_logros.ipynb   —   CELDA 15
+# Contrato de tipos — ACCOUNT_NUMBER__C pasa a string
+################################################################################
+
+TIPOS_SALIDA = {
+    "ACCOUNT_NUMBER__C":              "string",
+    "CUSTOMER_ID__C":                 "string",
+    "ATTAINMENT_AMOUNT__C":           "double",
+    "ATTAINMENT_QUANTITY__C":         "int",
+    "ATTAINMENT_QUANTITY_PARTIAL__C": "int",
+    "BRANCH_UNIT_BUSINESS_MEMBER__C": "string",
+    "CURRENCYISOCODE":                "string",
+    "END_DATE__C":                    "string",
+    "LAST_REPORT_DATE__C":            "string",
+    "MONTO_LOGRO_PARCIAL__C":         "double",
+    "FAMILIA_PRODUCTO_C":             "string",
+    "PRODUCTO":                       "string",
+    "START_DATE__C":                  "string",
+    "REQUEST_NUMBER__C":              "string",
+    "BRANCH_UNIT_CODE__C":            "string",
+    "ROLLUP_TO__C":                   "string",
+}
+
+df_230 = df_457.select(
+    [F.col(c).cast(t).alias(c) for c, t in TIPOS_SALIDA.items()])
+
+for c, t in TIPOS_SALIDA.items():
+    real = dict(df_457.dtypes)[c]
+    if real != t:
+        print(f"[INFO] {c:<32} {real:<8} -> {t}")
+

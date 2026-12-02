@@ -1,0 +1,70 @@
+##########################################################################
+# CELDA 20 — MARKDOWN — nueva, va al FINAL de nb_ingesta_fuentes
+##########################################################################
+
+## Limpieza de tablas
+
+Vacía o elimina **solo las 8 tablas que carga este notebook**. Sirve para volver a empezar
+cuando cambia el esquema de una fuente o cuando hay que reprocesar desde cero.
+
+**No toca** `ARCHIVOS_KNIME.maestro_consolidado` — esa se carga por fuera — ni las tablas que
+producen los notebooks de las ramas (`stg_agn_*`, `stg_bm_*`, `salida_*`).
+
+| `MODO` | Qué hace |
+|--------|----------|
+| `"vaciar"` | `TRUNCATE`: deja la tabla sin filas pero conserva el esquema |
+| `"eliminar"` | `DROP`: borra la tabla entera; la siguiente corrida la vuelve a crear |
+
+`CONFIRMAR = False` por defecto: así la celda solo **reporta** cuántas filas hay y no borra nada.
+Un "Ejecutar todo" del notebook no destruye datos por accidente. Para que actúe hay que ponerlo
+en `True` a mano.
+
+Si cambió el esquema de una fuente y sale `DELTA_FAILED_TO_MERGE_FIELDS`, usar `"eliminar"`.
+Para reprocesar los mismos datos alcanza con `"vaciar"`.
+
+##########################################################################
+# CELDA 21 — CODIGO — nueva, va al FINAL de nb_ingesta_fuentes
+##########################################################################
+
+# ============================================================
+# LIMPIEZA DE TABLAS — destructivo, apagado por defecto
+# ============================================================
+
+TABLAS_INGESTA = [
+    "base_productividad", "carga_de_logros", "peso_puesto", "paf_originacion_agn",
+    "sc_entregas_tc", "user_sf", "product_sf", "familia_productos",
+]
+
+MODO      = "vaciar"   # "vaciar" -> TRUNCATE  |  "eliminar" -> DROP
+CONFIRMAR = False      # True para que se ejecute de verdad
+
+if MODO not in ("vaciar", "eliminar"):
+    raise ValueError(f"MODO no reconocido: {MODO}")
+
+print(f"[INFO] Esquema : {ESQUEMA}")
+print(f"[INFO] Modo    : {MODO}")
+print(f"[INFO] Confirma: {CONFIRMAR}")
+print(f"[INFO] Alcance : {len(TABLAS_INGESTA)} tablas")
+print()
+
+for t in TABLAS_INGESTA:
+    nombre = f"{ESQUEMA}.{t}"
+    if not spark.catalog.tableExists(nombre):
+        print(f"       {t:<24} no existe")
+        continue
+
+    antes = spark.table(nombre).count()
+
+    if not CONFIRMAR:
+        print(f"       {t:<24} {antes:>8} filas   (sin cambios)")
+    elif MODO == "vaciar":
+        spark.sql(f"TRUNCATE TABLE {nombre}")
+        print(f"       {t:<24} {antes:>8} -> {spark.table(nombre).count()} filas")
+    else:
+        spark.sql(f"DROP TABLE {nombre}")
+        print(f"       {t:<24} {antes:>8} filas -> tabla eliminada")
+
+if not CONFIRMAR:
+    print()
+    print("[INFO] No se borró nada. Poner CONFIRMAR = True para ejecutar.")
+

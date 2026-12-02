@@ -1,0 +1,44 @@
+##############################################################################
+# nb_agencias.ipynb  —  CELDA 92  —  build_rama_pasivos
+# el cambio esta en el bloque del #189
+##############################################################################
+
+def build_rama_pasivos() -> DataFrame:
+
+    # [NODO KNIME 186 - Joiner] INNER JOIN
+    # left (externo, df_base_pasivos): Family, Codigo_Categoria
+    # right (df_39): Family, ExternalId
+    df_186 = df_base_pasivos.join(
+        df_39,
+        on=(
+            (df_base_pasivos["Family"] == df_39["Family"]) &
+            (df_base_pasivos["Codigo_Categoria"] == df_39["ExternalId"])
+        ),
+        how="inner"
+    ).drop(df_39["Family"])
+
+    # [NODO KNIME 189 - Rule-based Row Filter] (include_on_match=true)
+    # Regla: $Validacion Minimo Requerido$="Cumple Minimo Requerido"
+    #        AND $Valor_Considerar_VCP$ > "" => TRUE
+    # El > "" significa "que no venga vacio" (confirmado con funcional). No se
+    # traduce literal: el #87 ya dejo Valor_Considerar_VCP como double, y en Spark
+    # comparar un double contra "" castea la cadena a null y descarta todo.
+    df_189 = df_186.filter(
+        (F.col("Validacion_Minimo_Requerido") == F.lit("Cumple Minimo Requerido")) &
+        F.col("Valor_Considerar_VCP").isNotNull()
+    )
+    del df_186
+
+    # [NODO KNIME 180 - Column Filter]
+    df_180 = select_existentes(df_189, 
+        "Caso_Numero_de_Gestion", "Cuenta", "Gestion_Numero_de_Gestion", "Info_Cuenta",
+        "Producto", "FECHA_FIN", "FECHA_CORTE", "FECHA_INICIO", "COD_AGENCIA",
+        "COD_PRODUCTO", "COD_EMPLEADO", "PERFIL", "COD_AGENCIA_MAESTRO",
+        "CODIGO_DEL_JEFE_INMEDIATO", "END_DATE__C", "LAST_REPORT_DATE__C",
+        "START_DATE__C", "ATTAINMENT_QUANTITY__C", "ATTAINMENT_QUANTITY_PARTIAL__C",
+        "CURRENCYISOCODE", "ATTAINMENT_AMOUNT__C", "MONTO_LOGRO_PARCIAL__C",
+        "CODIGO_JEFE_AGN", "Family", "Name"
+    )
+    del df_189
+
+    

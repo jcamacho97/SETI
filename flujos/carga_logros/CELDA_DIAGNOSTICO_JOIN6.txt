@@ -1,0 +1,42 @@
+# ============================================================
+# DIAGNOSTICO del join #6 contra familia_productos
+# ============================================================
+LL = ["PRODUCTO", "SUBPRODUCTO", "SUBPRODUCTO2"]
+
+print(f"[1] filas  base (df_21): {df_21.count()}   catalogo (df_18): {df_18.count()}")
+print(f"    columnas del catalogo: {df_18.columns}")
+
+print()
+print("[2] nulos en las llaves")
+for c in LL:
+    a = df_21.filter(F.col(c).isNull()).count()
+    b = df_18.filter(F.col(c).isNull()).count()
+    print(f"    {c:<15} base={a:>6}   catalogo={b:>4}")
+
+print()
+print("[3] cuantas filas cruzan con 1, 2 y 3 llaves")
+for n in (1, 2, 3):
+    sub = LL[:n]
+    m = df_21.join(df_18.select(*sub).dropDuplicates(), sub, "inner").count()
+    print(f"    por {sub}: {m}")
+
+print()
+print("[4] muestra del catalogo (df_18)")
+df_18.select(*LL, "Family").show(10, truncate=False)
+
+print("[5] muestra de la base (df_21)")
+df_21.select(*LL).dropDuplicates().show(10, truncate=False)
+
+print("[6] PRODUCTO mas frecuentes en la base que NO estan en el catalogo")
+_falt = (df_21.select("PRODUCTO").join(df_18.select("PRODUCTO").dropDuplicates(),
+                                       "PRODUCTO", "left_anti")
+         .groupBy("PRODUCTO").count().orderBy(F.desc("count")))
+_falt.show(15, truncate=False)
+
+print("[7] los mismos valores, mostrando bytes por si hay tildes rotas")
+for r in df_18.select("PRODUCTO").dropDuplicates().limit(8).collect():
+    v = r["PRODUCTO"]
+    print(f"    catalogo  {v!r}  ->  {v.encode('utf-8')}")
+for r in df_21.select("PRODUCTO").dropDuplicates().limit(8).collect():
+    v = r["PRODUCTO"]
+    print(f"    base      {v!r}  ->  {v.encode('utf-8')}")

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Proceso Carga de Logros CRM</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+        margin: 0;
+        padding: 30px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #1f4e79;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .box {
+        width: 550px;
+        background: white;
+        border-radius: 12px;
+        padding: 18px;
+        margin: 10px;
+        text-align: center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        border-left: 8px solid #0078d4;
+    }
+
+    .title {
+        font-weight: bold;
+        font-size: 18px;
+        color: #1f4e79;
+        margin-bottom: 8px;
+    }
+
+    .text {
+        font-size: 14px;
+        color: #333;
+        line-height: 1.5;
+    }
+
+    .arrow {
+        font-size: 35px;
+        color: #0078d4;
+    }
+
+    .synapse {
+        border-left-color: #00a4ef;
+    }
+
+    .sql {
+        border-left-color: #00758f;
+    }
+
+    .sf {
+        border-left-color: #00a1e0;
+    }
+
+    .end {
+        border-left-color: #107c10;
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>Proceso de Carga de Logros CRM</h1>
+
+<div class="container">
+
+<div class="box">
+<div class="title">1. Inicio del proceso</div>
+<div class="text">
+Ejecución del Pipeline principal:<br>
+<strong>PL_CRM_CARGA_LOGROS</strong><br>
+Orquesta todo el flujo de carga.
+</div>
+</div>
+
+<div class="arrow">⬇</div>
+
+<div class="box synapse">
+<div class="title">2. Obtención de información origen</div>
+<div class="text">
+Lectura de la tabla:<br>
+<strong>SF_GREENFIELD.CARGA_DE_LOGROS</strong><br><br>
+Origen: Base BI / Tableau
+</div>
+</div>
+
+<div class="arrow">⬇</div>
+
+<div class="box synapse">
+<div class="title">3. Carga en Synapse</div>
+<div class="text">
+Se copia la información hacia:<br><br>
+
+<strong>
+HN_CRM_HO_OPE_T.CRM_CARGA_LOGROS_EMPLOYEE_SALES_TARGET
+</strong>
+<br><br>
+
+Dedicated SQL Pool de Synapse
+</div>
+</div>
+
+<div class="arrow">⬇</div>
+
+<div class="box sql">
+<div class="title">4. Aplicación de reglas de negocio</div>
+<div class="text">
+
+Ejecución del Stored Procedure:<br>
+
+<strong>
+PR_CRM_LOGROS_VALIDACIONES
+</strong>
+
+<br><br>
+
+Realiza:
+<br>
+✔ Validación de registros nuevos<br>
+✔ Comparación contra histórico<br>
+✔ Cálculo de ajustes<br>
+✔ Aplicación de penalizaciones<br>
+✔ Preparación de registros finales
+
+</div>
+</div>
+
+
+<div class="arrow">⬇</div>
+
+
+<div class="box synapse">
+<div class="title">5. Preparación de datos para Salesforce</div>
+<div class="text">
+
+Consulta de la vista:
+
+<br>
+<strong>
+V_CRM_CARGA_LOGROS_EMPLOYEE_SALES_TARGET_DV
+</strong>
+
+<br><br>
+
+Contiene únicamente la información lista para envío.
+</div>
+</div>
+
+
+<div class="arrow">⬇</div>
+
+
+<div class="box sf">
+<div class="title">6. Carga hacia Salesforce</div>
+<div class="text">
+
+Actividad Copy del Pipeline:
+
+<br>
+
+<strong>SalesforceV2Sink</strong>
+
+<br><br>
+
+Realiza INSERT hacia el objeto:
+
+<br>
+
+<strong>
+Carga_de_Logros__c
+</strong>
+
+</div>
+</div>
+
+
+<div class="arrow">⬇</div>
+
+
+<div class="box end">
+<div class="title">7. Proceso finalizado</div>
+<div class="text">
+
+Información disponible en Salesforce<br>
+para consumo del negocio.
+
+</div>
+</div>
+
+
+</div>
+
+</body>
+</html>

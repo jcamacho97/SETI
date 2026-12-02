@@ -1,0 +1,283 @@
+﻿##############################################################################
+# nb_banca_mas.ipynb — celdas con los cambios de logica de BANCA MAS
+##############################################################################
+
+==============================================================================
+########## CELDA 52 ##########
+PUESTOS_BANCA_MAS = ["EJECUTIVO DE NEGOCIO BANCA MAS ATENCION A COLABORADORES",
+                     "EJECUTIVO DE NEGOCIOS BANCA MAS"]
+PRODUCTOS_EXCLUIDOS = ["Cliente Digital", "Cliente Nuevo Bca +", "Cuenta Referida"]
+# 233 va con include=true en BANCA MAS: conserva los dos puestos en vez de
+# descartarlos. Sin isNull(): un PUESTO nulo no hace match con IN y se cae.
+df_304 = (df_344
+          .filter(F.col("PUESTO").isin(PUESTOS_BANCA_MAS))
+          .filter(F.col("COD_EMPLEADO").isNotNull())
+          .filter(~F.col("PRODUCTO").isin(PRODUCTOS_EXCLUIDOS) | F.col("PRODUCTO").isNull()))
+print(f"[INFO] #304: {df_304.count()} filas   [KNIME: 423 x 85]")
+
+==============================================================================
+########## CELDA 84 ##########
+# ==============================================================================
+#  RAMA A  (nodos 258 -> 405 -> 282 -> 327 -> 277 -> 273 -> 276 -> 272
+#            -> 265 -> 407)
+#    Sale hacia el Concatenate (321) por el puerto 6.
+#    Usa "Grupo Afinidad" (substr) como clasificador -> revisar nombre de
+#    negocio real con el equipo funcional (candidato: línea de Tarjetas).
+# ==============================================================================
+def build_rama_A() -> DataFrame:
+
+    # [NODO KNIME 258 - Joiner]
+    # left  (externo, df_base_rama_A) : Family, LOGO
+    # right (df_260)                   : Family, ProductCode
+    # match_all=True, include_left_unmatched=True, include_right_unmatched=False
+    #   -> equivalente a un LEFT OUTER JOIN (se conservan los no coincidentes
+    #      de la tabla izquierda; los de la derecha sin match se descartan).
+    df_258 = df_base_rama_A.join(
+        df_260,
+        on=(
+            (df_base_rama_A["Family"] == df_260["Family"]) &
+            (df_base_rama_A["LOGO"] == df_260["ProductCode"])
+        ),
+        how="left"
+    ).drop(df_260["Family"])
+
+    # [NODO KNIME 405 - Rule Engine] (append_column=false -> REEMPLAZA la columna)
+    # Reglas: NOT $TARGET$ IN (7,13,14) => "" ; TRUE => $ATTAINMENT_QUANTITY_PARTIAL__C$
+    df_405 = df_258.withColumn(
+        "ATTAINMENT_QUANTITY_PARTIAL__C",
+        F.when(F.coalesce(~F.col("TARGET").isin(7, 13, 14), F.lit(True)), F.lit(""))
+         .otherwise(F.col("ATTAINMENT_QUANTITY_PARTIAL__C").cast(StringType()))
+    )
+
+    # [NODO KNIME 282 - Joiner]
+    # left  (df_405)                        : COD_PRODUCTO
+    # right (externo, df_base_rama_A_casos): "Caso_Numero_de_Gestion"
+    # include_left_unmatched=True, include_right_unmatched=False -> LEFT OUTER
+    df_282 = df_405.join(
+        df_base_rama_A_casos,
+        on=(df_405["COD_PRODUCTO"] == df_base_rama_A_casos["Caso_Numero_de_Gestion"]),
+        how="left"
+    )
+
+    # [NODO KNIME 327 - Rule Engine]  (append_column=false -> REEMPLAZA "Name")
+    # Reglas: MISSING $Name$ => $LOGO$ ; TRUE => $Name$
+    # Traducción: Name = COALESCE(Name, LOGO)
+    df_327 = df_282.withColumn("Name", F.coalesce(F.col("Name"), F.col("LOGO")))
+
+    # [NODO KNIME 277 - Column Filter] -> conserva únicamente las columnas
+    # necesarias para los pasos siguientes (elimina subproductos del Joiner).
+    df_277 = select_existentes(df_327, 
+        "FECHA_FIN", "FECHA_CORTE", "FECHA_INICIO", "COD_AGENCIA", "COD_PRODUCTO",
+        "COD_EMPLEADO", "PERFIL", "COD_AGENCIA_MAESTRO", "Numero_cuenta",
+        "CODIGO_DEL_JEFE_INMEDIATO", "END_DATE__C", "LAST_REPORT_DATE__C",
+        "START_DATE__C", "ATTAINMENT_QUANTITY__C", "ATTAINMENT_QUANTITY_PARTIAL__C",
+        "CURRENCYISOCODE", "ATTAINMENT_AMOUNT__C", "MONTO_LOGRO_PARCIAL__C",
+        "CODIGO_JEFE_AGN", "Family", "Name", "Caso_Numero_de_Gestion", "Cuenta"
+    )
+
+    # [LIMPIEZA] ya no se usan más adelante en esta rama.
+    del df_258, df_405, df_282, df_327
+
+    # [NODO KNIME 273 - Rule Engine] -> ver helper add_rollup_to_c()
+    df_273 = add_rollup_to_c(df_277)
+    del df_277
+
+    # [NODO KNIME 276 - Column Renamer]
+    df_276 = (df_273
+              .withColumnRenamed("Numero_cuenta", "CUSTOMER_ID__C")
+              .withColumnRenamed("Family", "FAMILIA_PRODUCTO_C")
+              .withColumnRenamed("COD_PRODUCTO", "REQUEST_NUMBER__C")
+              .withColumnRenamed("COD_AGENCIA", "BRANCH_UNIT_CODE__C")
+              .withColumnRenamed("COD_EMPLEADO", "BRANCH_UNIT_BUSINESS_MEMBER__C")
+              .withColumnRenamed("PERFIL", "ACCOUNT_NUMBER__C")
+              .withColumnRenamed("Name", "PRODUCTO"))
+    del df_273
+
+    # [NODO KNIME 272 - Column Resorter] + [NODO KNIME 265 - Column Filter]
+    # -> combinados en un único `select` final (ver finalize_branch()).
+    df_265 = finalize_branch(df_276)
+    del df_276
+
+    # [NODO KNIME 407 - String to Number] Int, fail_on_error=false
+    # Devuelve a numerico lo que el 405 dejo como texto; la cadena vacia queda nula.
+    df_407 = df_265.withColumn("ATTAINMENT_QUANTITY_PARTIAL__C",
+                               F.col("ATTAINMENT_QUANTITY_PARTIAL__C").cast("int"))
+    del df_265
+    return df_407
+
+==============================================================================
+########## CELDA 92 ##########
+# ==============================================================================
+#  RAMA E — PASIVOS
+#    (nodos 320 -> 322 -> 404 -> 329 -> 331 -> 323 -> 330 -> 333 -> 328 -> 289 -> 406)
+#    Sale hacia el Concatenate (321) por el puerto 8.
+#    A diferencia de las demás, esta rama tiene un FILTRO DE FILAS adicional
+#    (289) después del Column Filter final, y dos nodos propios de BANCA MAS.
+# ==============================================================================
+def build_rama_pasivos() -> DataFrame:
+
+    # [NODO KNIME 320 - Joiner] INNER JOIN
+    # left (externo, df_base_pasivos): Family, Codigo_Categoria
+    # right (df_260): Family, ExternalId
+    df_320 = df_base_pasivos.join(
+        df_260,
+        on=(
+            (df_base_pasivos["Family"] == df_260["Family"]) &
+            (df_base_pasivos["Codigo_Categoria"] == df_260["ExternalId"])
+        ),
+        how="inner"
+    ).drop(df_260["Family"])
+
+    # [NODO KNIME 322 - Rule-based Row Filter] (include_on_match=true)
+    # Regla: $Validacion Minimo Requerido$="Cumple Minimo Requerido" => TRUE
+    # BANCA MAS no exige Valor_Considerar_VCP, AGENCIAS si (su #189).
+    df_322 = df_320.filter(
+        F.col("Validacion_Minimo_Requerido") == F.lit("Cumple Minimo Requerido")
+    )
+    del df_320
+
+    # [NODO KNIME 404 - Rule Engine] (append_column=false -> REEMPLAZA la columna)
+    # Reglas: NOT $TARGET$ IN (13,14) => "" ; TRUE => $MONTO_LOGRO_PARCIAL__C$
+    # En KNIME un TARGET MISSING no hace match con IN, asi que NOT da TRUE y la
+    # regla dispara: el coalesce a True reproduce eso.
+    df_404 = df_322.withColumn(
+        "MONTO_LOGRO_PARCIAL__C",
+        F.when(F.coalesce(~F.col("TARGET").isin(13, 14), F.lit(True)), F.lit(""))
+         .otherwise(F.col("MONTO_LOGRO_PARCIAL__C").cast(StringType()))
+    )
+    del df_322
+
+    # [NODO KNIME 329 - Column Filter]
+    df_329 = select_existentes(df_404, 
+        "Caso_Numero_de_Gestion", "Cuenta", "Gestion_Numero_de_Gestion", "Info_Cuenta",
+        "Producto", "FECHA_FIN", "FECHA_CORTE", "FECHA_INICIO", "COD_AGENCIA",
+        "COD_PRODUCTO", "COD_EMPLEADO", "PERFIL", "COD_AGENCIA_MAESTRO",
+        "CODIGO_DEL_JEFE_INMEDIATO", "END_DATE__C", "LAST_REPORT_DATE__C",
+        "START_DATE__C", "ATTAINMENT_QUANTITY__C", "ATTAINMENT_QUANTITY_PARTIAL__C",
+        "CURRENCYISOCODE", "ATTAINMENT_AMOUNT__C", "MONTO_LOGRO_PARCIAL__C",
+        "CODIGO_JEFE_AGN", "Family", "Name"
+    )
+    del df_404
+
+    # [NODO KNIME 331 - Rule Engine] -> ver helper add_rollup_to_c()
+    df_331 = add_rollup_to_c(df_329)
+    del df_329
+
+    # [NODO KNIME 323 - Rule Engine] -> ver helper add_request_number_blank()
+    df_323 = add_request_number_blank(df_331)
+    del df_331
+
+    # [NODO KNIME 330 - Column Renamer]
+    df_330 = (df_323
+              .withColumnRenamed("COD_PRODUCTO", "CUSTOMER_ID__C")
+              .withColumnRenamed("Family", "FAMILIA_PRODUCTO_C")
+              .withColumnRenamed("COD_AGENCIA", "BRANCH_UNIT_CODE__C")
+              .withColumnRenamed("COD_EMPLEADO", "BRANCH_UNIT_BUSINESS_MEMBER__C")
+              .withColumnRenamed("PERFIL", "ACCOUNT_NUMBER__C")
+              .withColumnRenamed("Name", "PRODUCTO"))
+    del df_323
+
+    # [NODO KNIME 333 - Column Resorter] + [NODO KNIME 328 - Column Filter]
+    df_328 = finalize_branch(df_330)
+    del df_330
+
+    # [NODO KNIME 289 - Rule-based Row Filter] (include_on_match=false)
+    # Regla: MISSING $ATTAINMENT_AMOUNT__C$ AND MISSING $MONTO_LOGRO_PARCIAL__C$ => TRUE
+    # include_on_match=false -> las filas que CUMPLEN la regla se EXCLUYEN.
+    # Traducción: descarta filas sin ningún valor de logro (ambos montos nulos).
+    df_289 = df_328.filter(
+        ~(F.col("ATTAINMENT_AMOUNT__C").isNull() & F.col("MONTO_LOGRO_PARCIAL__C").isNull())
+    )
+    del df_328
+
+    # [NODO KNIME 406 - String to Number] Double, fail_on_error=false
+    # Devuelve a numerico lo que el 404 dejo como texto; la cadena vacia queda nula.
+    df_406 = df_289.withColumn("MONTO_LOGRO_PARCIAL__C",
+                               F.col("MONTO_LOGRO_PARCIAL__C").cast("double"))
+    del df_289
+    return df_406
+
+==============================================================================
+########## CELDA 100 — llamadas a las 8 ramas ##########
+# ==============================================================================
+#  EJECUCIÓN DE LAS 8 RAMAS
+# ==============================================================================
+df_407 = build_rama_A()                     # puerto 6 del Concatenate 321
+df_350 = build_rama_financiamientos()       # puerto 4
+df_244 = build_rama_familia_productos()     # puerto 5
+df_308 = build_rama_prestamos()             # puerto 3
+df_406 = build_rama_pasivos()               # puerto 8
+df_263 = build_rama_pensiones()             # puerto 2
+df_318 = build_rama_seguros()               # puerto 1
+df_267 = build_rama_H()                     # puerto 7
+
+# [LIMPIEZA] df_260 y df_259 ya fueron consumidos por las 8 ramas; se liberan.
+df_260.unpersist()
+del df_260, df_259
+
+==============================================================================
+########## CELDA 102 — Concatenate #321 ##########
+# ==============================================================================
+
+# [NODO KNIME 321 - Concatenate]
+#     intersection_of_columns = false
+#       -> KNIME NO intersecta columnas: toma la UNIÓN de todas las columnas
+#          de las 8 tablas de entrada, rellenando con NULL donde falte.
+#     En nuestro caso las 8 ramas ya comparten EXACTAMENTE el mismo esquema
+#     de 16 columnas (ver FINAL_SCHEMA_ORDER), así que un `unionByName` normal
+#     es equivalente y más eficiente. Se deja `allowMissingColumns=True` como
+#     salvaguarda fiel al comportamiento "no intersección" de KNIME, por si
+#     en el futuro alguna rama cambia su esquema.
+# ==============================================================================
+df_321 = (
+    df_318                       # puerto 1 - Seguros
+    .unionByName(df_263, allowMissingColumns=True)   # puerto 2 - Pensiones
+    .unionByName(df_308, allowMissingColumns=True)   # puerto 3 - Préstamos
+    .unionByName(df_350, allowMissingColumns=True)   # puerto 4 - Financiamientos
+    .unionByName(df_244, allowMissingColumns=True)   # puerto 5 - Familia de Productos
+    .unionByName(df_407, allowMissingColumns=True)   # puerto 6 - Rama A
+    .unionByName(df_267, allowMissingColumns=True)   # puerto 7 - Rama H
+    .unionByName(df_406, allowMissingColumns=True)   # puerto 8 - Pasivos
+)
+
+# [LIMPIEZA] las 8 tablas de rama ya están incorporadas en df_321.
+del df_318, df_263, df_308, df_350, df_244, df_407, df_267, df_406
+df_321.cache()
+print(f"[INFO] df_321 (Concatenate) -> filas: {df_321.count()}   [KNIME: 266 x 16]")
+
+##############################################################################
+# nb_ingesta_fuentes.ipynb — TARGET agregado
+##############################################################################
+COLS_base_productividad = [
+    ("FECHA_APERTURA",                "FECHA_APERTURA",                "string"),
+    ("COD_AGENCIA",                   "COD_AGENCIA",                   "long"),
+    ("PRODUCTO",                      "PRODUCTO",                      "string"),
+    ("SUBPRODUCTO",                   "SUBPRODUCTO",                   "string"),
+    ("SUBPRODUCTO2",                  "SUBPRODUCTO2",                  "string"),
+    ("COD_PRODUCTO",                  "COD_PRODUCTO",                  "string"),
+    ("MONTO_ORIGINAL",                "MONTO_ORIGINAL",                "string"),
+    ("MONTO LPS",                     "MONTO_LPS",                     "string"),
+    ("Valor_Considerar_VCP",          "Valor_Considerar_VCP",          "string"),
+    ("Crecimiento_Lps_Core",          "Crecimiento_Lps_Core",          "string"),
+    ("MONEDA",                        "MONEDA",                        "string"),
+    ("COD_EMPLEADO",                  "COD_EMPLEADO",                  "int"),
+    ("PUESTO",                        "PUESTO",                        "string"),
+    ("PERFIL",                        "PERFIL",                        "int"),
+    ("TARGET",                        "TARGET",                        "int"),
+    ("Validacion Minimo Requerido",   "Validacion_Minimo_Requerido",   "string"),
+    ("Codigo_Categoria",              "Codigo_Categoria",              "int"),
+    ("Grupo Afinidad",                "Grupo_Afinidad",                "string"),
+    ("Estrategia_TC",                 "Estrategia_TC",                 "string"),
+    ("COD_AGENCIA_MAESTRO",           "COD_AGENCIA_MAESTRO",           "long"),
+    ("Valor_Considerar_Apertura_Core","Valor_Considerar_Apertura_Core","string"),
+    ("Saldo_Lps_Core_Anterior",       "Saldo_Lps_Core_Anterior",       "string"),
+    ("Saldo_Lps_Core_Actual",         "Saldo_Lps_Core_Actual",         "string"),
+    ("Saldo_CDS_Lps_Anterior",        "Saldo_CDS_Lps_Anterior",        "string"),
+    ("Saldo_CDS_Lps_Actual",          "Saldo_CDS_Lps_Actual",          "string"),
+    ("Saldo_Total_Lps_Anterior",      "Saldo_Total_Lps_Anterior",      "string"),
+    ("Saldo_Total_Lps_Actual",        "Saldo_Total_Lps_Actual",        "string"),
+    ("Numero cuenta",                 "Numero_cuenta",                 "long"),
+    ("CODIGODELJEFEINMEDIATO",        "CODIGODELJEFEINMEDIATO",        "int"),
+]
+
+

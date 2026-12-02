@@ -1,0 +1,63 @@
+##############################################################################
+# nb_union_carga_logros.ipynb  —  CELDA 19  —  MARKDOWN
+##############################################################################
+
+#### **`#230` — el archivo**
+
+El `#230` del KNIME escribe un XLSX. Acá se genera un CSV equivalente en
+`Files/ARCHIVOS_CARGA_LOGROS/`, además de la tabla Delta.
+
+Se arma con **pandas y no con `df.write.csv()`** a propósito: Spark escribiría una carpeta con
+archivos `part-*`, y lo que se necesita es **un solo archivo** que alguien pueda descargar. Con
+4.074 filas por 16 columnas el volumen no es problema.
+
+| Decisión | Por qué |
+|----------|---------|
+| `utf-8-sig` | Excel abre el CSV sin mojibake. Sin el BOM, `Préstamos` y `Tarjetas de Crédito` salen rotos |
+| `na_rep=""` | Los nulos quedan como celda vacía, no como `NaN` |
+| `index=False` | El `#230` tiene `write_row_key = false` |
+| `SEPARADOR` | Coma por defecto. Si Excel en español mete todo en una columna, cambiar a `";"` |
+
+La ruta va **absoluta**, con el prefijo `/lakehouse/default/`. Un `Files/...` a secas
+solo lo resuelve Spark; `os` y `pandas` trabajan contra el sistema de archivos del
+driver y escribirian en disco local, donde el archivo se pierde al cerrar la sesion.
+
+El nombre lleva la fecha de corte, así que cada ejecución deja su propio archivo y no se pisan.
+Si se necesita nombre fijo, poner `SUFIJO_FECHA = False`.
+
+##############################################################################
+# nb_union_carga_logros.ipynb  —  CELDA 20  —  CODIGO
+##############################################################################
+
+import os
+import pandas as pd
+
+# Ruta ABSOLUTA del punto de montaje. "Files/..." a secas solo lo entiende Spark;
+# os y pandas usan el sistema de archivos del driver y escribirian en disco local.
+CARPETA_CSV  = "/lakehouse/default/Files/ARCHIVOS_CARGA_LOGROS"
+NOMBRE_CSV   = "salida_carga_logros"
+SEPARADOR    = ","        # ";" si Excel en espanol no separa las columnas
+SUFIJO_FECHA = True       # agrega la fecha de corte al nombre
+
+_pdf = spark.table(f"{ESQUEMA}.salida_carga_logros").toPandas()
+
+_corte = str(_pdf["LAST_REPORT_DATE__C"].iloc[0])[:10].replace("-", "") if len(_pdf) else "vacio"
+_nombre = f"{NOMBRE_CSV}_{_corte}.csv" if SUFIJO_FECHA else f"{NOMBRE_CSV}.csv"
+_ruta = os.path.join(CARPETA_CSV, _nombre)
+
+os.makedirs(CARPETA_CSV, exist_ok=True)
+_pdf.to_csv(_ruta, index=False, sep=SEPARADOR, encoding="utf-8-sig", na_rep="")
+
+print(f"[INFO] CSV escrito")
+print(f"       Ruta      : {_ruta}")
+print(f"       Filas     : {len(_pdf)}")
+print(f"       Columnas  : {len(_pdf.columns)}")
+print(f"       Tamano    : {os.path.getsize(_ruta) / 1024:,.1f} KB")
+print(f"       Separador : {SEPARADOR!r}   Encoding: utf-8-sig")
+
+# comprobacion: el archivo tiene que aparecer listado en la carpeta del lakehouse
+print()
+print(f"[INFO] Contenido de {CARPETA_CSV}:")
+for f in sorted(os.listdir(CARPETA_CSV)):
+    print(f"       {f}")
+

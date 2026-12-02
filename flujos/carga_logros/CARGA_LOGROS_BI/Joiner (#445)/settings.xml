@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <config key="includeMatchesInOutput_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_boolean"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="includeMatchesInOutput" type="xboolean" value="true"/>
+        <config key="includeLeftUnmatchedInOutput_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_boolean"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="includeLeftUnmatchedInOutput" type="xboolean" value="true"/>
+        <config key="includeRightUnmatchedInOutput_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_boolean"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="includeRightUnmatchedInOutput" type="xboolean" value="false"/>
+        <config key="leftTableJoinPredicate_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_stringarray"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <config key="leftTableJoinPredicate">
+            <entry key="array-size" type="xint" value="1"/>
+            <entry key="0" type="xstring" value="BRANCH_UNIT_BUSINESS_MEMBER__C"/>
+        </config>
+        <config key="rightTableJoinPredicate_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_stringarray"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <config key="rightTableJoinPredicate">
+            <entry key="array-size" type="xint" value="1"/>
+            <entry key="0" type="xstring" value="Codigo_Empleado__c"/>
+        </config>
+        <config key="compositionMode_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_string"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="compositionMode" type="xstring" value="MATCH_ALL"/>
+        <config key="mergeJoinColumns_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_boolean"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="mergeJoinColumns" type="xboolean" value="false"/>
+        <config key="dataCellComparisonMode_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_string"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="dataCellComparisonMode" type="xstring" value="STRICT"/>
+        <config key="outputUnmatchedRowsToSeparatePorts_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_boolean"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="outputUnmatchedRowsToSeparatePorts" type="xboolean" value="false"/>
+        <config key="rowKeyFactory_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_string"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="rowKeyFactory" type="xstring" value="CONCATENATE"/>
+        <config key="rowKeySeparator_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_string"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="rowKeySeparator" type="xstring" value="_"/>
+        <config key="duplicateHandling_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_string"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="duplicateHandling" type="xstring" value="APPEND_SUFFIX"/>
+        <config key="suffix_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_string"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="suffix" type="xstring" value=" (right)"/>
+        <config key="outputRowOrder_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_string"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="outputRowOrder" type="xstring" value="ARBITRARY"/>
+        <config key="maxOpenFiles_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_integer"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="maxOpenFiles" type="xint" value="200"/>
+        <config key="enableHiliting_Internals">
+            <entry key="SettingsModelID" type="xstring" value="SMID_boolean"/>
+            <entry key="EnabledStatus" type="xboolean" value="true"/>
+        </config>
+        <entry key="enableHiliting" type="xboolean" value="false"/>
+        <config key="leftColumnSelectionConfig">
+            <entry key="filter-type" type="xstring" value="STANDARD"/>
+            <config key="included_names">
+                <entry key="array-size" type="xint" value="16"/>
+                <entry key="0" type="xstring" value="ACCOUNT_NUMBER__C"/>
+                <entry key="1" type="xstring" value="CUSTOMER_ID__C"/>
+                <entry key="2" type="xstring" value="ATTAINMENT_AMOUNT__C"/>
+                <entry key="3" type="xstring" value="ATTAINMENT_QUANTITY__C"/>
+                <entry key="4" type="xstring" value="ATTAINMENT_QUANTITY_PARTIAL__C"/>
+                <entry key="5" type="xstring" value="BRANCH_UNIT_BUSINESS_MEMBER__C"/>
+                <entry key="6" type="xstring" value="CURRENCYISOCODE"/>
+                <entry key="7" type="xstring" value="END_DATE__C"/>
+                <entry key="8" type="xstring" value="LAST_REPORT_DATE__C"/>
+                <entry key="9" type="xstring" value="MONTO_LOGRO_PARCIAL__C"/>
+                <entry key="10" type="xstring" value="FAMILIA_PRODUCTO_C"/>
+                <entry key="11" type="xstring" value="PRODUCTO"/>
+                <entry key="12" type="xstring" value="START_DATE__C"/>
+                <entry key="13" type="xstring" value="REQUEST_NUMBER__C"/>
+                <entry key="14" type="xstring" value="BRANCH_UNIT_CODE__C"/>
+                <entry key="15" type="xstring" value="ROLLUP_TO__C"/>
+            </config>
+            <config key="excluded_names">
+                <entry key="array-size" type="xint" value="0"/>
+            </config>
+            <entry key="enforce_option" type="xstring" value="EnforceExclusion"/>
+            <config key="name_pattern">
+                <entry key="pattern" type="xstring" value=""/>
+                <entry key="type" type="xstring" value="Wildcard"/>
+                <entry key="caseSensitive" type="xboolean" value="true"/>
+                <entry key="excludeMatching" type="xboolean" value="false"/>
+            </config>
+            <config key="datatype">
+                <config key="typelist">
+                    <entry key="org.knime.core.data.IntValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.StringValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.DoubleValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.BooleanValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.LongValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.date.DateAndTimeValue" type="xboolean" value="false"/>
+                </config>
+            </config>
+        </config>
+        <config key="rightColumnSelectionConfig">
+            <entry key="filter-type" type="xstring" value="STANDARD"/>
+            <config key="included_names">
+                <entry key="array-size" type="xint" value="1"/>
+                <entry key="0" type="xstring" value="Username"/>
+            </config>
+            <config key="excluded_names">
+                <entry key="array-size" type="xint" value="190"/>
+                <entry key="0" type="xstring" value="AboutMe"/>
+                <entry key="1" type="xstring" value="AccountId"/>
+                <entry key="2" type="xstring" value="Address"/>
+                <entry key="3" type="xstring" value="Alias"/>
+                <entry key="4" type="xstring" value="BadgeText"/>
+                <entry key="5" type="xstring" value="BannerPhotoUrl"/>
+                <entry key="6" type="xstring" value="CallCenterId"/>
+                <entry key="7" type="xstring" value="City"/>
+                <entry key="8" type="xstring" value="Codigo_Empleado_T24__c"/>
+                <entry key="9" type="xstring" value="Codigo_Empleado__c"/>
+                <entry key="10" type="xstring" value="CommunityNickname"/>
+                <entry key="11" type="xstring" value="CompanyName"/>
+                <entry key="12" type="xstring" value="ContactId"/>
+                <entry key="13" type="xstring" value="Country"/>
+                <entry key="14" type="xstring" value="CreatedById"/>
+                <entry key="15" type="xstring" value="CreatedDate"/>
+                <entry key="16" type="xstring" value="CurrencyIsoCode"/>
+                <entry key="17" type="xstring" value="DB_Region__c"/>
+                <entry key="18" type="xstring" value="DefaultCurrencyIsoCode"/>
+                <entry key="19" type="xstring" value="DefaultGroupNotificationFrequency"/>
+                <entry key="20" type="xstring" value="DelegatedApproverId"/>
+                <entry key="21" type="xstring" value="Department"/>
+                <entry key="22" type="xstring" value="DigestFrequency"/>
+                <entry key="23" type="xstring" value="Division"/>
+                <entry key="24" type="xstring" value="Email"/>
+                <entry key="25" type="xstring" value="EmailEncodingKey"/>
+                <entry key="26" type="xstring" value="EmailPreferencesAutoBcc"/>
+                <entry key="27" type="xstring" value="EmailPreferencesAutoBccStayInTouch"/>
+                <entry key="28" type="xstring" value="EmailPreferencesStayInTouchReminder"/>
+                <entry key="29" type="xstring" value="EmployeeNumber"/>
+                <entry key="30" type="xstring" value="EndDay"/>
+                <entry key="31" type="xstring" value="Extension"/>
+                <entry key="32" type="xstring" value="Fax"/>
+                <entry key="33" type="xstring" value="FederationIdentifier"/>
+                <entry key="34" type="xstring" value="FinServ__ReferrerScore__c"/>
+                <entry key="35" type="xstring" value="FirstName"/>
+                <entry key="36" type="xstring" value="ForecastEnabled"/>
+                <entry key="37" type="xstring" value="FullPhotoUrl"/>
+                <entry key="38" type="xstring" value="GeocodeAccuracy"/>
+                <entry key="39" type="xstring" value="HasUserVerifiedEmail"/>
+                <entry key="40" type="xstring" value="HasUserVerifiedPhone"/>
+                <entry key="41" type="xstring" value="Id"/>
+                <entry key="42" type="xstring" value="IsActive"/>
+                <entry key="43" type="xstring" value="IsExtIndicatorVisible"/>
+                <entry key="44" type="xstring" value="IsPartner"/>
+                <entry key="45" type="xstring" value="IsPortalEnabled"/>
+                <entry key="46" type="xstring" value="IsProfilePhotoActive"/>
+                <entry key="47" type="xstring" value="LanguageLocaleKey"/>
+                <entry key="48" type="xstring" value="LastLoginDate"/>
+                <entry key="49" type="xstring" value="LastModifiedById"/>
+                <entry key="50" type="xstring" value="LastModifiedDate"/>
+                <entry key="51" type="xstring" value="LastName"/>
+                <entry key="52" type="xstring" value="LastPasswordChangeDate"/>
+                <entry key="53" type="xstring" value="LastReferencedDate"/>
+                <entry key="54" type="xstring" value="LastViewedDate"/>
+                <entry key="55" type="xstring" value="Latitude"/>
+                <entry key="56" type="xstring" value="LocaleSidKey"/>
+                <entry key="57" type="xstring" value="Longitude"/>
+                <entry key="58" type="xstring" value="ManagerId"/>
+                <entry key="59" type="xstring" value="MediumBannerPhotoUrl"/>
+                <entry key="60" type="xstring" value="MediumPhotoUrl"/>
+                <entry key="61" type="xstring" value="MobilePhone"/>
+                <entry key="62" type="xstring" value="Name"/>
+                <entry key="63" type="xstring" value="NumberOfFailedLogins"/>
+                <entry key="64" type="xstring" value="OfflinePdaTrialExpirationDate"/>
+                <entry key="65" type="xstring" value="OfflineTrialExpirationDate"/>
+                <entry key="66" type="xstring" value="OutOfOfficeMessage"/>
+                <entry key="67" type="xstring" value="PasswordExpirationDate"/>
+                <entry key="68" type="xstring" value="Phone"/>
+                <entry key="69" type="xstring" value="PortalRole"/>
+                <entry key="70" type="xstring" value="PostalCode"/>
+                <entry key="71" type="xstring" value="ProfileId"/>
+                <entry key="72" type="xstring" value="ReceivesAdminInfoEmails"/>
+                <entry key="73" type="xstring" value="ReceivesInfoEmails"/>
+                <entry key="74" type="xstring" value="SenderEmail"/>
+                <entry key="75" type="xstring" value="SenderName"/>
+                <entry key="76" type="xstring" value="Signature"/>
+                <entry key="77" type="xstring" value="SmallBannerPhotoUrl"/>
+                <entry key="78" type="xstring" value="SmallPhotoUrl"/>
+                <entry key="79" type="xstring" value="StartDay"/>
+                <entry key="80" type="xstring" value="State"/>
+                <entry key="81" type="xstring" value="StayInTouchNote"/>
+                <entry key="82" type="xstring" value="StayInTouchSignature"/>
+                <entry key="83" type="xstring" value="StayInTouchSubject"/>
+                <entry key="84" type="xstring" value="Street"/>
+                <entry key="85" type="xstring" value="SuAccessExpirationDate"/>
+                <entry key="86" type="xstring" value="SystemModstamp"/>
+                <entry key="87" type="xstring" value="TimeZoneSidKey"/>
+                <entry key="88" type="xstring" value="Title"/>
+                <entry key="89" type="xstring" value="UserPermissionsAvantgoUser"/>
+                <entry key="90" type="xstring" value="UserPermissionsCallCenterAutoLogin"/>
+                <entry key="91" type="xstring" value="UserPermissionsInteractionUser"/>
+                <entry key="92" type="xstring" value="UserPermissionsKnowledgeUser"/>
+                <entry key="93" type="xstring" value="UserPermissionsMarketingUser"/>
+                <entry key="94" type="xstring" value="UserPermissionsOfflineUser"/>
+                <entry key="95" type="xstring" value="UserPermissionsSFContentUser"/>
+                <entry key="96" type="xstring" value="UserPermissionsSupportUser"/>
+                <entry key="97" type="xstring" value="UserPreferencesActionLauncherEinsteinGptConsent"/>
+                <entry key="98" type="xstring" value="UserPreferencesActivityRemindersPopup"/>
+                <entry key="99" type="xstring" value="UserPreferencesApexPagesDeveloperMode"/>
+                <entry key="100" type="xstring" value="UserPreferencesAssistiveActionsEnabledInActionLauncher"/>
+                <entry key="101" type="xstring" value="UserPreferencesBRELookupTableWelcomeMat"/>
+                <entry key="102" type="xstring" value="UserPreferencesCacheDiagnostics"/>
+                <entry key="103" type="xstring" value="UserPreferencesCreateLEXAppsWTShown"/>
+                <entry key="104" type="xstring" value="UserPreferencesDisCommentAfterLikeEmail"/>
+                <entry key="105" type="xstring" value="UserPreferencesDisMentionsCommentEmail"/>
+                <entry key="106" type="xstring" value="UserPreferencesDisProfPostCommentEmail"/>
+                <entry key="107" type="xstring" value="UserPreferencesDisableAllFeedsEmail"/>
+                <entry key="108" type="xstring" value="UserPreferencesDisableBookmarkEmail"/>
+                <entry key="109" type="xstring" value="UserPreferencesDisableChangeCommentEmail"/>
+                <entry key="110" type="xstring" value="UserPreferencesDisableEndorsementEmail"/>
+                <entry key="111" type="xstring" value="UserPreferencesDisableFileShareNotificationsForApi"/>
+                <entry key="112" type="xstring" value="UserPreferencesDisableFollowersEmail"/>
+                <entry key="113" type="xstring" value="UserPreferencesDisableLaterCommentEmail"/>
+                <entry key="114" type="xstring" value="UserPreferencesDisableLikeEmail"/>
+                <entry key="115" type="xstring" value="UserPreferencesDisableMentionsPostEmail"/>
+                <entry key="116" type="xstring" value="UserPreferencesDisableMessageEmail"/>
+                <entry key="117" type="xstring" value="UserPreferencesDisableProfilePostEmail"/>
+                <entry key="118" type="xstring" value="UserPreferencesDisableSharePostEmail"/>
+                <entry key="119" type="xstring" value="UserPreferencesEmailSummarizationGptConsent"/>
+                <entry key="120" type="xstring" value="UserPreferencesEnableAutoSubForFeeds"/>
+                <entry key="121" type="xstring" value="UserPreferencesEventRemindersCheckboxDefault"/>
+                <entry key="122" type="xstring" value="UserPreferencesExcludeMailAppAttachments"/>
+                <entry key="123" type="xstring" value="UserPreferencesFavoritesShowTopFavorites"/>
+                <entry key="124" type="xstring" value="UserPreferencesFavoritesWTShown"/>
+                <entry key="125" type="xstring" value="UserPreferencesGlobalNavBarWTShown"/>
+                <entry key="126" type="xstring" value="UserPreferencesGlobalNavGridMenuWTShown"/>
+                <entry key="127" type="xstring" value="UserPreferencesHasCelebrationBadge"/>
+                <entry key="128" type="xstring" value="UserPreferencesHasSentWarningEmail"/>
+                <entry key="129" type="xstring" value="UserPreferencesHasSentWarningEmail238"/>
+                <entry key="130" type="xstring" value="UserPreferencesHasSentWarningEmail240"/>
+                <entry key="131" type="xstring" value="UserPreferencesHideBiggerPhotoCallout"/>
+                <entry key="132" type="xstring" value="UserPreferencesHideBrowseProductRedirectConfirmation"/>
+                <entry key="133" type="xstring" value="UserPreferencesHideCSNDesktopTask"/>
+                <entry key="134" type="xstring" value="UserPreferencesHideCSNGetChatterMobileTask"/>
+                <entry key="135" type="xstring" value="UserPreferencesHideChatterOnboardingSplash"/>
+                <entry key="136" type="xstring" value="UserPreferencesHideEndUserOnboardingAssistantModal"/>
+                <entry key="137" type="xstring" value="UserPreferencesHideLightningMigrationModal"/>
+                <entry key="138" type="xstring" value="UserPreferencesHideOnlineSalesAppTabVisibilityRequirementsModal"/>
+                <entry key="139" type="xstring" value="UserPreferencesHideOnlineSalesAppWelcomeMat"/>
+                <entry key="140" type="xstring" value="UserPreferencesHideS1BrowserUI"/>
+                <entry key="141" type="xstring" value="UserPreferencesHideSecondChatterOnboardingSplash"/>
+                <entry key="142" type="xstring" value="UserPreferencesHideSfxWelcomeMat"/>
+                <entry key="143" type="xstring" value="UserPreferencesLightningExperiencePreferred"/>
+                <entry key="144" type="xstring" value="UserPreferencesLiveAgentMiawSetupDeflection"/>
+                <entry key="145" type="xstring" value="UserPreferencesNewLightningReportRunPageEnabled"/>
+                <entry key="146" type="xstring" value="UserPreferencesPathAssistantCollapsed"/>
+                <entry key="147" type="xstring" value="UserPreferencesPreviewCustomTheme"/>
+                <entry key="148" type="xstring" value="UserPreferencesReceiveNoNotificationsAsApprover"/>
+                <entry key="149" type="xstring" value="UserPreferencesReceiveNotificationsAsDelegatedApprover"/>
+                <entry key="150" type="xstring" value="UserPreferencesRecordHomeReservedWTShown"/>
+                <entry key="151" type="xstring" value="UserPreferencesRecordHomeSectionCollapseWTShown"/>
+                <entry key="152" type="xstring" value="UserPreferencesReminderSoundOff"/>
+                <entry key="153" type="xstring" value="UserPreferencesReverseOpenActivitiesView"/>
+                <entry key="154" type="xstring" value="UserPreferencesSRHOverrideActivities"/>
+                <entry key="155" type="xstring" value="UserPreferencesShowCityToExternalUsers"/>
+                <entry key="156" type="xstring" value="UserPreferencesShowCityToGuestUsers"/>
+                <entry key="157" type="xstring" value="UserPreferencesShowCountryToExternalUsers"/>
+                <entry key="158" type="xstring" value="UserPreferencesShowCountryToGuestUsers"/>
+                <entry key="159" type="xstring" value="UserPreferencesShowEmailToExternalUsers"/>
+                <entry key="160" type="xstring" value="UserPreferencesShowEmailToGuestUsers"/>
+                <entry key="161" type="xstring" value="UserPreferencesShowFaxToExternalUsers"/>
+                <entry key="162" type="xstring" value="UserPreferencesShowFaxToGuestUsers"/>
+                <entry key="163" type="xstring" value="UserPreferencesShowForecastingChangeSignals"/>
+                <entry key="164" type="xstring" value="UserPreferencesShowForecastingRoundedAmounts"/>
+                <entry key="165" type="xstring" value="UserPreferencesShowManagerToExternalUsers"/>
+                <entry key="166" type="xstring" value="UserPreferencesShowManagerToGuestUsers"/>
+                <entry key="167" type="xstring" value="UserPreferencesShowMobilePhoneToExternalUsers"/>
+                <entry key="168" type="xstring" value="UserPreferencesShowMobilePhoneToGuestUsers"/>
+                <entry key="169" type="xstring" value="UserPreferencesShowPostalCodeToExternalUsers"/>
+                <entry key="170" type="xstring" value="UserPreferencesShowPostalCodeToGuestUsers"/>
+                <entry key="171" type="xstring" value="UserPreferencesShowProfilePicToGuestUsers"/>
+                <entry key="172" type="xstring" value="UserPreferencesShowStateToExternalUsers"/>
+                <entry key="173" type="xstring" value="UserPreferencesShowStateToGuestUsers"/>
+                <entry key="174" type="xstring" value="UserPreferencesShowStreetAddressToExternalUsers"/>
+                <entry key="175" type="xstring" value="UserPreferencesShowStreetAddressToGuestUsers"/>
+                <entry key="176" type="xstring" value="UserPreferencesShowTitleToExternalUsers"/>
+                <entry key="177" type="xstring" value="UserPreferencesShowTitleToGuestUsers"/>
+                <entry key="178" type="xstring" value="UserPreferencesShowWorkPhoneToExternalUsers"/>
+                <entry key="179" type="xstring" value="UserPreferencesShowWorkPhoneToGuestUsers"/>
+                <entry key="180" type="xstring" value="UserPreferencesSortFeedByComment"/>
+                <entry key="181" type="xstring" value="UserPreferencesSuppressEventSFXReminders"/>
+                <entry key="182" type="xstring" value="UserPreferencesSuppressTaskSFXReminders"/>
+                <entry key="183" type="xstring" value="UserPreferencesTaskRemindersCheckboxDefault"/>
+                <entry key="184" type="xstring" value="UserPreferencesUserDebugModePref"/>
+                <entry key="185" type="xstring" value="UserRoleId"/>
+                <entry key="186" type="xstring" value="UserType"/>
+                <entry key="187" type="xstring" value="Usuario_red__c"/>
+                <entry key="188" type="xstring" value="NOMBRE DE AGENCIA"/>
+                <entry key="189" type="xstring" value="CODIGOT24"/>
+            </config>
+            <entry key="enforce_option" type="xstring" value="EnforceExclusion"/>
+            <config key="name_pattern">
+                <entry key="pattern" type="xstring" value=""/>
+                <entry key="type" type="xstring" value="Wildcard"/>
+                <entry key="caseSensitive" type="xboolean" value="true"/>
+                <entry key="excludeMatching" type="xboolean" value="false"/>
+            </config>
+            <config key="datatype">
+                <config key="typelist">
+                    <entry key="org.knime.core.data.StringValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.IntValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.DoubleValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.BooleanValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.LongValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.date.DateAndTimeValue" type="xboolean" value="false"/>
+                </config>
+            </config>
+        </config>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="EXECUTED"/>
+    <entry key="factory" type="xstring" value="org.knime.base.node.preproc.joiner3.Joiner3NodeFactory"/>
+    <entry key="node-name" type="xstring" value="Joiner"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Base Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.base"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.2.4.v202405041851"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Base nodes"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.base.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.2.4.v202405041851"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="Joiner"/>
+    <entry key="hasContent" type="xboolean" value="true"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_spec_class" type="xstring" value="org.knime.core.data.DataTableSpec"/>
+            <entry key="port_object_class" type="xstring" value="org.knime.core.node.BufferedDataTable"/>
+            <entry key="port_object_summary" type="xstring" value="Rows: 266, Cols: 17"/>
+            <entry key="port_dir_location" type="xstring" value="port_1"/>
+        </config>
+        <config key="port_2">
+            <entry key="index" type="xint" value="2"/>
+            <entry key="port_spec_class" type="xstring" value="org.knime.core.node.port.inactive.InactiveBranchPortObjectSpec"/>
+            <entry key="port_object_class" type="xstring" value="org.knime.core.node.port.inactive.InactiveBranchPortObject"/>
+            <entry key="port_object_summary" type="xstring" value="Inactive Port Object"/>
+            <entry key="port_spec_location" type="xstring" value="spec/spec.zip"/>
+            <entry key="port_object_location" type="xstring" value="object/portobject.zip"/>
+            <entry key="port_dir_location" type="xstring" value="port_2"/>
+        </config>
+        <config key="port_3">
+            <entry key="index" type="xint" value="3"/>
+            <entry key="port_spec_class" type="xstring" value="org.knime.core.node.port.inactive.InactiveBranchPortObjectSpec"/>
+            <entry key="port_object_class" type="xstring" value="org.knime.core.node.port.inactive.InactiveBranchPortObject"/>
+            <entry key="port_object_summary" type="xstring" value="Inactive Port Object"/>
+            <entry key="port_spec_location" type="xstring" value="spec/spec.zip"/>
+            <entry key="port_object_location" type="xstring" value="object/portobject.zip"/>
+            <entry key="port_dir_location" type="xstring" value="port_3"/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" value="f03f5112-cb77-4a77-8106-163fa7c3dc15"/>
+    </config>
+</config>

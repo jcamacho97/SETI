@@ -1,0 +1,86 @@
+﻿=== INDICE DE CELDAS ===
+  0 mark  # Ingesta de fuentes — CARGA_LOGROS_BI / AGENCIAS
+  1 code  from pyspark.sql import functions as F
+  2 mark  ## base_productividad — nodo #1
+  3 code  COLS_base_productividad = [
+  4 mark  ## carga_de_logros — nodo #61
+  5 code  COLS_carga_de_logros = [
+  6 mark  ## peso_puesto — nodo #427
+  7 code  COLS_peso_puesto = [
+  8 mark  ## paf_originacion_agn — nodo #385
+  9 code  COLS_paf_originacion_agn = [
+ 10 mark  ## sc_entregas_tc — nodo #139
+ 11 code  COLS_sc_entregas_tc = [
+ 12 mark  ## user_sf — nodo #226
+ 13 code  COLS_user_sf = [
+ 14 mark  ## product_sf — nodo #28
+ 15 code  COLS_product_sf = [
+ 16 mark  ## familia_productos — nodo #107
+ 17 code  COLS_familia_productos = [
+ 18 mark  ## Validación
+ 19 code  ESPERADO = {
+
+==================================================================================
+### CELDA 3 COMPLETA (la unica que cambia) ###
+==================================================================================
+COLS_base_productividad = [
+    ("FECHA_APERTURA",                "FECHA_APERTURA",                "string"),
+    ("COD_AGENCIA",                   "COD_AGENCIA",                   "long"),
+    ("PRODUCTO",                      "PRODUCTO",                      "string"),
+    ("SUBPRODUCTO",                   "SUBPRODUCTO",                   "string"),
+    ("SUBPRODUCTO2",                  "SUBPRODUCTO2",                  "string"),
+    ("COD_PRODUCTO",                  "COD_PRODUCTO",                  "string"),
+    ("MONTO_ORIGINAL",                "MONTO_ORIGINAL",                "string"),
+    ("MONTO LPS",                     "MONTO_LPS",                     "string"),
+    ("Valor_Considerar_VCP",          "Valor_Considerar_VCP",          "string"),
+    ("Crecimiento_Lps_Core",          "Crecimiento_Lps_Core",          "string"),
+    ("MONEDA",                        "MONEDA",                        "string"),
+    ("COD_EMPLEADO",                  "COD_EMPLEADO",                  "int"),
+    ("PUESTO",                        "PUESTO",                        "string"),
+    ("PERFIL",                        "PERFIL",                        "int"),
+    ("TARGET",                        "TARGET",                        "int"),
+    ("Validacion Minimo Requerido",   "Validacion_Minimo_Requerido",   "string"),
+    ("Codigo_Categoria",              "Codigo_Categoria",              "int"),
+    ("Grupo Afinidad",                "Grupo_Afinidad",                "string"),
+    ("Estrategia_TC",                 "Estrategia_TC",                 "string"),
+    ("COD_AGENCIA_MAESTRO",           "COD_AGENCIA_MAESTRO",           "long"),
+    ("Valor_Considerar_Apertura_Core","Valor_Considerar_Apertura_Core","string"),
+    ("Saldo_Lps_Core_Anterior",       "Saldo_Lps_Core_Anterior",       "string"),
+    ("Saldo_Lps_Core_Actual",         "Saldo_Lps_Core_Actual",         "string"),
+    ("Saldo_CDS_Lps_Anterior",        "Saldo_CDS_Lps_Anterior",        "string"),
+    ("Saldo_CDS_Lps_Actual",          "Saldo_CDS_Lps_Actual",          "string"),
+    ("Saldo_Total_Lps_Anterior",      "Saldo_Total_Lps_Anterior",      "string"),
+    ("Saldo_Total_Lps_Actual",        "Saldo_Total_Lps_Actual",        "string"),
+    ("Numero cuenta",                 "Numero_cuenta",                 "long"),
+    ("CODIGODELJEFEINMEDIATO",        "CODIGODELJEFEINMEDIATO",        "int"),
+]
+
+CABECERA_base_productividad = [
+    "FECHA_APERTURA", "AÑO", "MES", "COD_AGENCIA", "NOMBRE_AGENCIA", "ZONA", "PRODUCTO",
+    "SUBPRODUCTO", "SUBPRODUCTO2", "COD_PRODUCTO", "MONTO_ORIGINAL", "MONTO LPS",
+    "Valor_Considerar_VCP", "Crecimiento_Lps_Core", "Crecimiento_CDS_Lps",
+    "Crecimiento_Total_Lps", "MONEDA", "COD_EMPLEADO", "NOMBRE_EMPLEADO", "PUESTO", "PERFIL",
+    "No._IDENTIDAD", "NOMBRE_CLIENTE", "TARGET", "DIA", "Validacion Minimo Requerido",
+    "Validacion Moneda", "BANCA", "TIPO CLIENTE", "Cliente Digital", "Codigo_Categoria",
+    "Grupo Afinidad", "Descripcion Plan", "TASA_PRESTAMO", "CODIGO_TIPO_GARANTIA",
+    "CODIGO_TIPO_PRESTAMO", "TIPO_SEGURO", "Valor Prima", "Monto Oferta",
+    "Porcentaje de Oferta Aceptado", "GENERO", "TIPO_MIGRACION_SEGMENTO",
+    "Valor_ Puntos_Digital", "Campaña análisis de crédito", "Estrategia_TC",
+    "Motivo_Cancelacion_Seguro", "Tipo Cuenta Cobro Prima", "Porcentaje a Penalizar",
+    "Validacion Penalizacion Cuentas", "Frecuencia_Pago_Prima", "COD_AGENCIA_MAESTRO",
+    "NOMBRE_AGENCIA_MAESTRO", "No_Cuentas_Moneda", "No_Cuentas_D+",
+    "Valor_Considerar_Apertura_Core", "Saldo_Lps_Core_Anterior", "Saldo_Lps_Core_Actual",
+    "Saldo_CDS_Lps_Anterior", "Saldo_CDS_Lps_Actual", "Saldo_Total_Lps_Anterior",
+    "Saldo_Total_Lps_Actual", "Hubo Crecimiento", "Numero cuenta", "CODIGODELJEFEINMEDIATO",
+    "Total_Cuenta_Moneda_Referida", "Total_Cuenta_D+_Referida",
+    "Saldo_Lps_Core_Actual_Referida", "Saldo_Core_Lps_Anterior_Referida",
+    "Crecimiento_Saldo_Lps_Core_referida", "Forma_Ingreso_Seguro", "Tipo Cuenta",
+    "Cliente Tiene TD", "Cliente con TD y Digital", "Cuenta Referida por Caja",
+    "Validacion Pensionados"
+]
+
+df_base_productividad = crear_tabla(
+        "base_productividad",
+        "Base_productividad.csv",
+        COLS_base_productividad,
+        CABECERA_base_productividad)

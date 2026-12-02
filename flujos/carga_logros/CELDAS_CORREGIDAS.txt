@@ -1,0 +1,60 @@
+﻿==============================================================================
+########## CELDA 20 ##########
+df_386 = df_paf.withColumn(
+    "Gestion_Numero_de_Gestion",
+    F.regexp_replace("Gestion_Numero_de_Gestion", "GESTION-", ""))
+df_387 = (df_106.join(
+    df_386.select("Gestion_Numero_de_Gestion",
+                  "Etapa_de_Gestion_Nombre_de_Etapa_de_Gestion"),
+    df_106["COD_PRODUCTO"] == df_386["Gestion_Numero_de_Gestion"], "left")
+    .drop("Gestion_Numero_de_Gestion"))
+print(f"[INFO] #387: {df_387.count()} filas, {len(df_387.columns)} columnas   [KNIME: 47002 x 79]")
+==============================================================================
+########## CELDA 42 ##########
+# 458: CODIGOEMPLEADO a texto — es de donde sale CODIGO_JEFE_AGN
+# 459: CODIGODELJEFEINMEDIATO a entero; lo descarta el 97
+df_458 = df_maestro.withColumn("CODIGOEMPLEADO", F.col("CODIGOEMPLEADO").cast("string"))
+df_459 = df_458.withColumn("CODIGODELJEFEINMEDIATO",
+                           F.col("CODIGODELJEFEINMEDIATO").cast("int"))
+
+df_432 = df_459.filter(
+    ~F.coalesce(F.col("COMENTARIO"), F.lit("")).contains("Vacaciones"))
+print(f"[INFO] #432: {df_432.count()} de {df_459.count()} filas del maestro")
+==============================================================================
+########## CELDA 44 ##########
+from pyspark.sql.window import Window
+df_428 = df_432.join(df_peso.select("PUESTO", "PESO"), "PUESTO", "inner")
+# 429 ordena por PESO y 430 toma el First. CODIGOEMPLEADO es un desempate
+# determinista que el KNIME no define (allá gana el orden del archivo).
+_jerarquia = Window.partitionBy("CODIGOAGENCIAT24").orderBy(
+    F.col("PESO").asc(), F.col("CODIGOEMPLEADO").asc())
+df_97 = (df_428
+         .withColumn("_rn", F.row_number().over(_jerarquia))
+         .filter(F.col("_rn") == 1)
+         .select("CODIGOAGENCIAT24",
+                 F.col("CODIGOEMPLEADO").alias("CODIGO_JEFE_AGN")))
+print(f"[INFO] #97: {df_97.count()} agencias   [KNIME: 112]")
+==============================================================================
+########## CELDA 72 ##########
+# 198: Family LIKE Préstamos*
+# 200: parte COD_PRODUCTO por "-"; solo se usa el segundo elemento
+# 190: Number to String
+df_198 = df_112.filter(F.col("Family").like("Pr%stamos%"))
+df_base_prestamos = (df_198
+    .withColumn("_arr", F.split(F.col("COD_PRODUCTO"), "-"))
+    .withColumn("COD_PRODUCTO_Arr[1]", F.trim(F.col("_arr").getItem(1)).cast("string"))
+    .drop("_arr"))
+==============================================================================
+########## CELDA 105 ##########
+# 227: solo BRANCH_UNIT_BUSINESS_MEMBER__C, el resto queda numérico
+df_227 = df_222.withColumn("BRANCH_UNIT_BUSINESS_MEMBER__C",
+                           F.col("BRANCH_UNIT_BUSINESS_MEMBER__C").cast("string"))
+==============================================================================
+########## CELDA 109 ##########
+df_user = spark.read.table(f"{ESQUEMA}.user_sf")
+
+df_452 = df_user.filter(F.col("IsActive") == "true")
+
+df_416 = df_377.join(
+    df_452.select(F.col("Codigo_Empleado__c").cast("string").alias("_cod"), "Username"),
+    df_377["BRANCH_UNIT_BUSINESS_MEMBER__C"] == F.col("_cod"), "left").drop("_cod")

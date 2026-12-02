@@ -1,0 +1,20 @@
+# Datos (pesados y potencialmente sensibles)
+*.csv
+*.xlsx
+*.xls
+*.xlsm
+*.zip
+*.parquet
+*.bak
+*.bak_*
+BLUEPRINT.bak_*
+Remesas_daily.txt
+.env
+*.pem
+*.key
+.ipynb_checkpoints/
+__pycache__/
+*.pkl
+*.pickle
+*.db
+*.sqlite
