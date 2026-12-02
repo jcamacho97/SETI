@@ -1,0 +1,23 @@
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+
+# Python / Spark local
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Secretos
+.env
+*.pem
+*.key
+.sp_ficohsa/
+msal_cache.bin
+

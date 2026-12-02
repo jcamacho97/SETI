@@ -1,0 +1,21 @@
+
+SELECT MAX(A.[fecha]) AS [fecha_carga] INTO #TEMPO_FECHA FROM BD_BANCO.DBO.TB_TENGO_REMESA AS A
+DECLARE @FECHA_INFO_tengo AS DATE;
+SET @FECHA_INFO_tengo = ( SELECT TOP 1 [fecha_carga] FROM #TEMPO_FECHA ORDER BY [fecha_carga] DESC) 
+
+
+insert INTO BD_BANCO.DBO.TB_TENGO_REMESA
+select
+ a.[trans_id]
+,a.[tr_id]
+,a.[fecha]
+,a.[ref_ficohsa]
+,a.[ag_name]
+,a.[agent_reference]	
+,a.[Agente]
+,(CASE 
+		WHEN [ag_name] IN ('USUARIOS GO') THEN 'TENGO BILLETERA'
+		WHEN [ag_name] IN ('Tarjeta Recargable') THEN 'TENGO BILLETERA'
+		ELSE 'CAJA FICOHSA' END) AS CANAL
+from [BITENGO].[ASTRADTS].[dbo].[ft_remesas] as a
+	where a.fecha > @FECHA_INFO_tengo

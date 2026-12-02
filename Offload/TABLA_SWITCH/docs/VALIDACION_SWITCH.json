@@ -1,0 +1,81 @@
+{
+  "fecha_sesion": "2026-10-27",
+  "archivos": {
+    "YSERA_SWITCH_SWITCH.csv": {
+      "filas": 20,
+      "columnas": 67
+    },
+    "swt_hnd.tm_c2_ptlfx.csv": {
+      "filas": 3,
+      "columnas": 138
+    },
+    "swt_hnd.tm_c2_tlfplus.csv": {
+      "filas": 1000,
+      "columnas": 126
+    }
+  },
+  "referencia": {
+    "terminal": {
+      "POS": 20
+    },
+    "capdate": {
+      "220729": 20
+    },
+    "transdate": {
+      "220730": 20
+    },
+    "fecha_carga": {
+      "20220730": 20
+    },
+    "prcode_composicion_pos_coincidente": 20,
+    "cdbamt_igual_tbill_amt": 20,
+    "curn_cdb_distinta_tbill_crncy": 1
+  },
+  "fuentes": {
+    "pos_transdate": {
+      "260422": 3
+    },
+    "terminales_transdate": {
+      "260131": 5,
+      "260201": 988,
+      "260202": 7
+    },
+    "pos_ingest_date": {
+      "2026-06-25": 3
+    },
+    "terminales_ingest_date": {
+      "2026-08-12": 1000
+    },
+    "duplicados_seq_num_terminales": 1,
+    "duplicados_dat_tim_pos": 0,
+    "duplicados_dat_tim_terminales": 0
+  },
+  "validacion_spark": {
+    "ejecutada": true,
+    "version": "3.5.1",
+    "ansi_enabled": true,
+    "filas_resultado": 1003,
+    "filas_por_rama": {
+      "POS": 3,
+      "ATM": 1000
+    },
+    "columnas_y_orden_coinciden": true,
+    "todas_las_expresiones_evaluadas": true,
+    "codigos_formato_correcto": true,
+    "sum_txnamt_por_moneda_bajo_hipotesis_divisor_100": {
+      "POS": {
+        "340": "38.000000"
+      },
+      "ATM": {
+        "320": "200.000000",
+        "340": "2013731.500000",
+        "558": "26200.000000",
+        "840": "1004.000000"
+      }
+    },
+    "campos_sin_regla_quedan_null": true,
+    "consultas_diagnostico_ejecutadas": 6,
+    "equivalencia_historica_demostrada": false
+  },
+  "fechas_transaccion_comunes": []
+}

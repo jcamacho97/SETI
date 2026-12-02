@@ -18,3 +18,4 @@ __pycache__/
 *.pickle
 *.db
 *.sqlite
+.git_offload/
